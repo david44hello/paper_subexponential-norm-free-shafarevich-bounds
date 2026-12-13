@@ -1,0 +1,1294 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{unknownK}{gray}{0.88}
+\definecolor{ruledBefore}{RGB}{236,170,166}
+\definecolor{ruledNow}{RGB}{194,44,40}
+\definecolor{holdsK}{RGB}{32,215,72}
+\definecolor{provedDark}{RGB}{15,122,48}
+\definecolor{curveBlue}{RGB}{24,90,175}
+\usepackage[margin=1in]{geometry}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.65}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{4}
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdftitle={Shafarevich Bounds for Curves, Abelian Varieties, and Shimura Varieties Are Subexponential and Norm-Free},
+  pdfauthor={Dave Goel}
+]{hyperref}
+
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{breakthm}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\sing}{\mathrm{sing}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\sh}{\mathrm{sh}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ssb}{\mathrm{ss}}
+\newcommand{\cub}{\mathrm{cub}}
+\newcommand{\cur}{\mathrm{cur}}
+\newcommand{\bad}{\mathrm{bad}}
+\newcommand{\mon}{\mathrm{mon}}
+\newcommand{\eqs}{\mathrm{eq}}
+\newcommand{\North}{\mathrm{North}}
+
+\title[Subexponential Norm-Free Shafarevich Bounds]{Shafarevich Bounds for Curves, Abelian Varieties, and Shimura Varieties Are Subexponential and Norm-Free}
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 11G35, 11G18; Secondary 11G10, 14G40, 14K10, 14J28}
+\keywords{Shafarevich conjecture, pure Shimura varieties, subexponential bounds, elliptic curve twists, Vojta inequality, log canonical models, hyperk\"ahler moduli}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.3\baselineskip}
+
+\begin{abstract}
+We prove norm-free subexponential Shafarevich bounds for all neat pure Shimura varieties and classical polarized moduli spaces, holding simultaneously across all bounded-degree extensions unramified outside a finite prime set $S$. For fixed base field, genus or dimension, degree bound, and $\varepsilon > 0$, the geometric isomorphism classes of principally polarized abelian varieties, curves ($g \ge 2$), primitively polarized K3/hyperk\"ahler varieties (in a fixed polarized spread), or smooth cubic fourfolds with good reduction outside $S$ number at most $C \exp(\varepsilon |S|)$, independent of prime norms. Over $\Q$ ($2, 3 \in S$, $s = |S|$), unrestricted elliptic curves satisfy the sharp two-term asymptotic $N_\Q(S) = 2 \cdot 6^s + 2 \cdot 4^s + O_\varepsilon((2 e^\varepsilon)^s)$: asymptotically $100\%$ have $j = 0$ with optimal error base $2$. Conversely, without Vojta input, arbitrarily large prime sets admit $\ge \exp(|S|^\beta)$ curves and abelian varieties in every genus ($\beta < 2 - \sqrt{2}$). Building on OpenAI's December 2026 bounded-degree truncated Vojta inequality, we combine simple-monodromy rigidity, unmarked-interior fiber powers, and support compression.
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{The Norm and Exponential Barriers in Quantitative Shafarevich Theory}\label{sec:barriers}
+
+Shafarevich's 1962 Stockholm ICM conjecture~\cite{Sha63} predicted that over any fixed number field $K$, only finitely many isomorphism classes of smooth projective curves of given genus $g \ge 1$ have good reduction outside a finite set $S$ of finite places of $K$. By Faltings's landmark theorem~\cite{Fal83}, the same finiteness holds for principally polarized abelian varieties of any fixed dimension $g \ge 1$ (yielding Shafarevich's conjecture for curves of genus $g \ge 2$ via Torelli's theorem). Quantitative refinements of Faltings's theorem have confronted two persistent barriers for more than four decades:
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+
+\def\mainW{10.30cm}
+\def\mainH{4.60cm}
+\def\infGap{0.42cm}
+\def\infW{0.92cm}
+
+\def\lowA{(2,0.652) (4,0.978) (6,1.241) (8,1.469) (10,1.673) (14,2.037) (18,2.361) (22,2.656) (26,2.929) (30,3.184) (35,3.485) (40,3.770) (45,4.039) (50,4.296) (55,4.543) (60,4.780)}
+\def\subA{(2,0.741) (4,1.221) (6,1.635) (8,2.011) (10,2.361) (14,3.008) (18,3.608) (22,4.170) (26,4.703) (30,5.213) (35,5.822) (40,6.405) (45,6.966) (50,7.508) (55,8.034) (60,8.545)}
+
+\begin{scope}[shift={(-1.45, 11.20)}]
+  \draw[fill=ruledBefore, draw=black!55, thin] (0.00,-0.10) rectangle (0.30,0.12);
+  \node[anchor=west, font=\scriptsize] at (0.36,0.01) {Ruled out earlier (Evertse 1984, $g=1$)};
+  \draw[fill=ruledNow, draw=black!70, thin] (5.95,-0.10) rectangle (6.25,0.12);
+  \node[anchor=west, font=\scriptsize] at (6.31,0.01) {Newly ruled out (this paper)};
+  \draw[fill=unknownK, draw=black!55, thin] (10.45,-0.10) rectangle (10.75,0.12);
+  \node[anchor=west, font=\scriptsize] at (10.81,0.01) {Open};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.65pt, inner sep=1.9pt] at (12.15,0.01) {};
+  \node[anchor=west, font=\scriptsize] at (12.43,0.01) {Exact limiting base};
+\end{scope}
+
+\node[anchor=south west, font=\footnotesize\bfseries] at (0, 10.42cm) {(a) Before this paper: geometric count (Shimura, $\mathcal{A}_g$, $\mathcal{M}_g$)};
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (11.18cm, 10.43cm) {$s\to\infty$};
+
+\begin{axis}[
+  name=pAbefore, at={(0, 5.74cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmin=2, xmax=60, ymin=-2.4, ymax=26,
+  xtick={2,10,20,30,40,50,60}, xticklabels=\empty, xtick pos=bottom,
+  ytick={0,5,10,15,20,25}, ytick pos=left, tick align=outside,
+  ylabel={$\log_{10}\!\bigl(\max_{|S|=s}\#\text{classes}\bigr)$},
+  ylabel style={font=\scriptsize, yshift=-2pt},
+  tick label style={font=\scriptsize},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledBefore] (axis cs:2,6.3928) -- (axis cs:13.6005,26) -- (axis cs:2,26) -- cycle;
+
+  \fill[white] (axis cs:2,-2.4) rectangle (axis cs:60,0);
+  \draw[thin, black!55] (axis cs:2,0) -- (axis cs:60,0);
+
+  \draw[thick, black] (axis cs:2,6.3928) -- (axis cs:13.6005,26);
+
+  \node[font=\scriptsize, anchor=west, align=left, fill=white, fill opacity=0.92, text opacity=1, inner sep=2.2pt, rounded corners=1pt] (evBefore) at (axis cs:15.4,22.8) {Evertse (1984): $3\cdot 7^{2s+3}$ (Legendre $g=1$)\\[-1pt]{\tiny $g\ge 2$ \& Shimura: qualitative or norm-dependent}};
+  \draw[-{Stealth[length=4pt]}, thin, black] (evBefore.west) -- (axis cs:11.6,22.3);
+
+  \node[font=\footnotesize\bfseries, text=black!85, align=center] at (axis cs:34.2,11.2) {Open before this paper\\[-1pt]{\scriptsize Every exponential rate $B^s$ ($1<B\le 49$) open}\\[-1pt]{\tiny (KS07 lower bound applied only to $g=1$ $S$-units; $g\ge 2$ open)}};
+\end{axis}
+
+\begin{axis}[
+  name=iAbefore, at={(pAbefore.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=-2.4, ymax=26,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[unknownK] (axis cs:0,0) rectangle (axis cs:1,26);
+  \fill[white] (axis cs:0,-2.4) rectangle (axis cs:1,0);
+  \draw[thin, black!55] (axis cs:0,0) -- (axis cs:1,0);
+
+  \node[font=\scriptsize, anchor=west, align=left, text=black!85] at (axis cs:1.14,13.0) {Open:\\[-1pt]$B\in[1,49]$};
+  \node[font=\scriptsize, anchor=west, text=black!75] at (axis cs:1.14,0.0) {$B=1$};
+\end{axis}
+
+\node[anchor=south west, font=\footnotesize\bfseries] at (0, 4.86cm) {(b) After this paper: subexponential upper \& lower bounds};
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (11.18cm, 4.87cm) {$s\to\infty$};
+
+\begin{axis}[
+  name=pAafter, at={(0, 0.16cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmin=2, xmax=60, ymin=-2.4, ymax=26,
+  xtick={2,10,20,30,40,50,60}, xtick pos=bottom,
+  ytick={0,5,10,15,20,25}, ytick pos=left, tick align=outside,
+  xlabel={number of bad primes $s = |S|$},
+  ylabel={$\log_{10}\!\bigl(\max_{|S|=s}\#\text{classes}\bigr)$},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\scriptsize, yshift=-2pt},
+  tick label style={font=\scriptsize},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledBefore] (axis cs:2,6.3928) -- (axis cs:13.6005,26) -- (axis cs:2,26) -- cycle;
+
+  \addplot[draw=none, fill=ruledNow] coordinates {\subA} -- (axis cs:60,26) -- (axis cs:13.6005,26) -- (axis cs:2,6.3928) -- cycle;
+
+  \addplot[draw=none, fill=ruledNow] coordinates {\lowA} -- (axis cs:60,0) -- (axis cs:2,0) -- cycle;
+
+  \fill[white] (axis cs:2,-2.4) rectangle (axis cs:60,0);
+  \draw[thin, black!55] (axis cs:2,0) -- (axis cs:60,0);
+
+  \draw[thick, black] (axis cs:2,6.3928) -- (axis cs:13.6005,26);
+  \addplot[dashed, black, line width=1.0pt] coordinates {\subA};
+  \addplot[thick, black] coordinates {\lowA};
+
+  \node[font=\tiny\bfseries, text=black!85, anchor=center, align=center] at (axis cs:6.0,21.5) {Evertse\\[-1pt](1984)};
+
+  \node[font=\footnotesize\bfseries, text=white, align=center] at (axis cs:36.5,18.2) {Newly ruled out: every exponential $C^s$ ($C>1$)\\[-1pt]{\scriptsize Theorems 1.1, 1.2, 1.5 ($\le C_\varepsilon e^{\varepsilon s}\ \forall\,\varepsilon>0$, norm-free)}};
+
+  \node[font=\fontsize{6.4pt}{7.2pt}\selectfont\bfseries, text=black!88, anchor=center, rotate=5.3] at (axis cs:44.5,5.42) {Open: $\exp(s^{2-\sqrt{2}-o(1)})$ to $\exp(o(s))$};
+
+  \node[font=\scriptsize, anchor=west, align=left, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.0pt, rounded corners=1pt] (lbLbl) at (axis cs:12.5,11.2) {Lower bound ($\mathcal{M}_g,\mathcal{A}_g$, all $g\ge 1$, Prop.\ 7.2):\\[-1pt]$\ge \exp(s^{2-\sqrt{2}-o(1)})$ (polynomial bounds ruled out)};
+  \draw[-{Stealth[length=4pt]}, thin, black] (axis cs:22.0,8.5) -- (axis cs:22.0,2.75);
+\end{axis}
+
+\begin{axis}[
+  name=iAafter, at={(pAafter.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=-2.4, ymax=26,
+  xtick={0.5}, xticklabels={base $B$}, xticklabel style={font=\scriptsize}, xtick pos=bottom, tick align=outside,
+  ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledNow] (axis cs:0,0) rectangle (axis cs:1,26);
+  \fill[white] (axis cs:0,-2.4) rectangle (axis cs:1,0);
+  \draw[thick, black] (axis cs:0,0) -- (axis cs:1,0);
+
+  \node[star, star points=5, star point ratio=2.25, fill=white, draw=white, line width=1.4pt, inner sep=2.6pt] at (axis cs:0.5,0.2) {};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.75pt, inner sep=2.1pt] at (axis cs:0.5,0.2) {};
+
+  \node[font=\scriptsize, anchor=west, align=left] at (axis cs:1.14,13.0) {All $B>1$\\[-1pt]ruled out};
+  \node[font=\scriptsize\bfseries, anchor=west, align=left, text=provedDark] at (axis cs:1.14,0.3) {$B=1$ (exact)\\[-1pt]{\tiny\color{black}subexponential}};
+\end{axis}
+
+\draw[thin] ([xshift=0.14cm, yshift=-3pt]pAafter.south east) -- ([xshift=0.21cm, yshift=3pt]pAafter.south east);
+\draw[thin] ([xshift=0.22cm, yshift=-3pt]pAafter.south east) -- ([xshift=0.29cm, yshift=3pt]pAafter.south east);
+
+\end{tikzpicture}
+\caption{Geometric ($\overline{\mathbb{Q}}$) Shafarevich count across neat pure Shimura varieties, $\mathcal{A}_g$, and $\mathcal{M}_g$ as a function of the number of bad primes $s = |S|$ (left) and exact limiting exponential base $B = \limsup (\text{count})^{1/s}$ (right), shown on identical axes before and after this paper. \textbf{(a)~Before this paper:} only Evertse's exponential bound $3\cdot 7^{2s+3}$ for rational Legendre curves ($g=1$) was norm-free, leaving all exponential rates $B\in(1,49]$ and all higher-genus ($g\ge 2$) lower bounds open (grey). \textbf{(b)~After this paper:} Theorems~\ref{thm:shimura}, \ref{thm:av-curves}, and~\ref{thm:moduli} rule out every exponential growth rate $B>1$ uniformly in the prime norms (upper crimson region), collapsing the limiting base to $B=1$ (green star), while Proposition~\ref{prop:lower} proves $\ge\exp(s^{2-\sqrt{2}-o(1)})$ for $\mathcal{M}_g$ and $\mathcal{A}_g$ in every genus $g\ge 1$ (lower crimson region), trapping the remaining open band in grey.}
+\label{fig:shafarevich}
+\end{figure}
+
+\begin{enumerate}
+\item \emph{Dependence on prime norms and conductors.} Effective Faltings-style proofs and height-based methods bound the number of isomorphism classes in terms of the prime-norm product $\prod_{v \in S} N(v)$ (or conductor $N_S$), rather than solely in terms of the cardinality $|S|$ (see also the effective conductor-dependent bounds for abelian varieties and K3/hyperk\"ahler moduli in~\cite{Goe26a,Goe26b}). Lawrence and Venkatesh~\cite{LV20} use $p$-adic period maps to establish non-density for smooth hypersurfaces of sufficiently large degree and dimension; other recent results include transfer of finiteness to finitely generated rings~\cite{JL24} and height-restricted sparsity~\cite{ELV23}, while quantitative upper bounds in higher dimensions generally retain dependencies on prime norms or exponential factors in $|S|$.
+\item \emph{The exponential barrier $C^{|S|}$.} For $K = \Q$ and $S$ a finite set of rational primes, Evertse~\cite{Eve84} established the exponential bound $3 \cdot 7^{2|S| + 3}$ for the two-variable $S$-unit equation $u + v = 1$ in $\Z_S^\times$ (with uniform exponential bounds over bounded-degree fields due to Beukers and Schlickewei~\cite{BS96}). For an elliptic curve with good reduction outside $S$, the cross-ratios of the four branch points of inversion lie over its $2$-torsion field (of degree at most $6$ over $K$, unramified away from $S \cup \{v \mid 2\}$) and give $S$-unit solutions there. On the lower-bound side, Erd\H{o}s, Stewart, and Tijdeman~\cite{EST88} established the scale $\exp((4 - o(1))\sqrt{|S|/\log|S|})$, improved by Konyagin and Soundararajan~\cite{KS07} to $\exp(|S|^\beta)$ for every $0 < \beta < 2 - \sqrt{2}$. Without Vojta-type height input, whether worst-case $S$-unit counts grow subexponentially $\exp(o(|S|))$ or exponentially $C^{|S|}$ has remained open (for recent subexponential unit-equation and single-curve bounds via~\cite{OAI-V}, see~\cite{Goe26c,Goe26d}), and per-field bounds do not directly bound the union over all bounded-degree fields unramified outside $S$.
+\end{enumerate}
+
+In this paper, building on the bounded-degree truncated Vojta inequality of OpenAI~\cite[Theorem~A]{OAI-V} (Section~\ref{sec:upstream}), we simultaneously eliminate all dependence on prime norms and break the exponential barrier $C^{|S|}$ for every neat pure Shimura variety and classical polarized moduli stack, holding across all bounded-degree field extensions unramified outside $S$ at once. We make no claim of effectivity for the constants $C$, as the proof proceeds by minimal-family induction and KSBA stable reduction. Figure~\ref{fig:shafarevich} displays the before-and-after collapse of the geometric Shafarevich growth rate, Figure~\ref{fig:elliptic} displays the before-and-after isolation of the exact $2\cdot 6^s + 2\cdot 4^s$ rational elliptic-curve asymptotic, and Table~\ref{tab:comparison} summarizes all six settings.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+
+\def\mainW{10.30cm}
+\def\mainH{4.60cm}
+\def\infGap{0.42cm}
+\def\infW{0.92cm}
+
+\def\lowB{(2,1.254) (4,2.182) (6,3.047) (8,3.877) (10,4.683) (14,6.251) (18,7.780) (22,9.279) (26,10.756) (30,12.215) (35,14.021) (40,15.811) (45,17.585) (50,19.348) (55,21.100) (60,22.842)}
+\def\subB{(2,1.441) (4,2.557) (6,3.597) (8,4.594) (10,5.561) (14,7.434) (18,9.254) (22,11.036) (26,12.788) (30,14.516) (35,16.650) (40,18.758) (45,20.844) (50,22.912) (55,24.964) (60,27.002)}
+
+\begin{scope}[shift={(-1.55, 11.46)}]
+  \draw[fill=ruledBefore, draw=black!55, thin] (0.00,-0.10) rectangle (0.30,0.12);
+  \node[anchor=west, font=\scriptsize] at (0.36,0.01) {Ruled out earlier (floor $2^{s+1}$)};
+  \draw[fill=ruledNow, draw=black!70, thin] (4.95,-0.10) rectangle (5.25,0.12);
+  \node[anchor=west, font=\scriptsize] at (5.31,0.01) {Newly ruled out ($j\neq 0,1728$)};
+  \draw[fill=unknownK, draw=black!55, thin] (9.75,-0.10) rectangle (10.05,0.12);
+  \node[anchor=west, font=\scriptsize] at (10.11,0.01) {Open ($j\neq 0,1728$)};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.65pt, inner sep=1.9pt] at (13.30,0.01) {};
+  \node[anchor=west, font=\scriptsize] at (13.56,0.01) {Exact base};
+\end{scope}
+\begin{scope}[shift={(-1.55, 11.04)}]
+  \draw[line width=2.0pt, provedDark] (0.00,0.01) -- (0.48,0.01);
+  \node[anchor=west, font=\scriptsize] at (0.56,0.01) {Exact proved tier: $j=0$ ($2\cdot 6^s$)};
+  \draw[line width=1.8pt, curveBlue] (5.45,0.01) -- (5.93,0.01);
+  \node[anchor=west, font=\scriptsize] at (6.01,0.01) {Exact proved tier: $j=1728$ ($2\cdot 4^s$)};
+\end{scope}
+
+\node[anchor=south west, font=\footnotesize\bfseries] at (0, 10.30cm) {(a) Before this paper: elliptic curves over $\mathbb{Q}$ ($\{2,3\}\subseteq S$)};
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (11.18cm, 10.31cm) {$s\to\infty$};
+
+\begin{axis}[
+  name=pBbefore, at={(0, 5.64cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmin=2, xmax=60, ymin=-1.6, ymax=50,
+  xtick={2,10,20,30,40,50,60}, xticklabels=\empty, xtick pos=bottom,
+  ytick={0,10,20,30,40,50}, ytick pos=left, tick align=outside,
+  ylabel={$\log_{10}(\text{count of } \mathbb{Q}\text{-classes})$},
+  ylabel style={font=\scriptsize, yshift=-2pt},
+  tick label style={font=\scriptsize},
+  axis background/.style={fill=unknownK},
+  axis on top=true,
+]
+  \fill[ruledBefore] (axis cs:2,0.903) -- (axis cs:60,18.363) -- (axis cs:60,0) -- (axis cs:2,0) -- cycle;
+
+  \fill[white] (axis cs:2,-1.6) rectangle (axis cs:60,0);
+  \draw[thin, black!55] (axis cs:2,0) -- (axis cs:60,0);
+
+  \draw[thick, black] (axis cs:2,0.903) -- (axis cs:60,18.363);
+
+  \draw[line width=3.2pt, white] (axis cs:2,1.857) -- (axis cs:60,46.990);
+  \draw[line width=1.8pt, provedDark] (axis cs:2,1.857) -- (axis cs:60,46.990);
+  \draw[line width=3.0pt, white] (axis cs:2,1.505) -- (axis cs:60,36.425);
+  \draw[line width=1.6pt, curveBlue] (axis cs:2,1.505) -- (axis cs:60,36.425);
+
+  \node[font=\scriptsize\bfseries, text=provedDark, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt, rounded corners=1pt, anchor=south, rotate=21.34] at (axis cs:37.5,31.0) {$j=0$: $2\cdot 6^s$ (exact twist term)};
+  \node[font=\scriptsize\bfseries, text=curveBlue, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt, rounded corners=1pt, anchor=south, rotate=16.82] at (axis cs:46.0,29.5) {$j=1728$: $2\cdot 4^s$ (exact)};
+
+  \node[font=\fontsize{6.6pt}{7.8pt}\selectfont\bfseries, text=black!88, fill=white, fill opacity=0.92, text opacity=1, inner sep=2.2pt, rounded corners=1pt, align=center] at (axis cs:19.8,39.5) {Open for $j\neq 0,1728$ before this paper:\\[-1pt]{\tiny could exceed $2\cdot 4^s$ and even $2\cdot 6^s$}\\[-1pt]{\tiny (asymptotic dominance of $j=0$ unknown)}};
+
+  \node[font=\scriptsize, text=black!85, anchor=east] at (axis cs:58.5,4.8) {Ruled out earlier: quadratic twists $\ge 2^{s+1}$};
+\end{axis}
+
+\begin{axis}[
+  name=iBbefore, at={(pBbefore.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=-1.6, ymax=50,
+  xtick=\empty, ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[unknownK] (axis cs:0,18.062) rectangle (axis cs:1,50);
+  \fill[ruledBefore] (axis cs:0,0) rectangle (axis cs:1,18.062);
+  \fill[white] (axis cs:0,-1.6) rectangle (axis cs:1,0);
+
+  \draw[thin, black!55] (axis cs:0,0) -- (axis cs:1,0);
+  \draw[thick, black] (axis cs:0,18.062) -- (axis cs:1,18.062);
+  \draw[thick, provedDark] (axis cs:0,46.689) -- (axis cs:1,46.689);
+  \draw[thick, curveBlue] (axis cs:0,36.124) -- (axis cs:1,36.124);
+
+  \filldraw[fill=provedDark, draw=black, line width=0.6pt] (axis cs:0.5,46.689) circle (2.3pt);
+  \filldraw[fill=curveBlue, draw=black, line width=0.6pt] (axis cs:0.5,36.124) circle (2.3pt);
+
+  \node[font=\scriptsize, anchor=west, text=provedDark] at (axis cs:1.14,46.689) {$B=6$ ($j=0$)};
+  \node[font=\scriptsize, anchor=west, text=curveBlue] at (axis cs:1.14,36.124) {$B=4$ ($j=1728$)};
+  \node[font=\scriptsize, anchor=west, align=left, text=black!85] at (axis cs:1.14,25.5) {Other $j$:\\[-1pt]$B\ge 2$ open};
+  \node[font=\tiny, anchor=west, text=black!75] at (axis cs:1.14,9.0) {$B<2$ ruled out};
+\end{axis}
+
+\node[anchor=south west, font=\footnotesize\bfseries] at (0, 4.78cm) {(b) After this paper: $N_{\mathbb{Q}}(S) = 2\cdot 6^s + 2\cdot 4^s + O_\varepsilon\bigl((2e^\varepsilon)^s\bigr)$};
+\node[anchor=south, font=\scriptsize\bfseries, text=black!80] at (11.18cm, 4.79cm) {$s\to\infty$};
+
+\begin{axis}[
+  name=pBafter, at={(0, 0.14cm)}, anchor=south west,
+  scale only axis, width=\mainW, height=\mainH,
+  xmin=2, xmax=60, ymin=-1.6, ymax=50,
+  xtick={2,10,20,30,40,50,60}, xtick pos=bottom,
+  ytick={0,10,20,30,40,50}, ytick pos=left, tick align=outside,
+  xlabel={number of bad primes $s = |S|$ (with $\{2,3\}\subseteq S$)},
+  ylabel={$\log_{10}(\text{count of } \mathbb{Q}\text{-classes})$},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\scriptsize, yshift=-2pt},
+  tick label style={font=\scriptsize},
+  axis on top=true,
+]
+  \addplot[draw=none, fill=ruledNow] coordinates {\subB} -- (axis cs:60,50) -- (axis cs:2,50) -- cycle;
+
+  \addplot[draw=none, fill=unknownK] coordinates {\lowB} -- (axis cs:60,27.002) -- (axis cs:55,24.964) -- (axis cs:50,22.912) -- (axis cs:45,20.844) -- (axis cs:40,18.758) -- (axis cs:35,16.650) -- (axis cs:30,14.516) -- (axis cs:26,12.788) -- (axis cs:22,11.036) -- (axis cs:18,9.254) -- (axis cs:14,7.434) -- (axis cs:10,5.561) -- (axis cs:8,4.594) -- (axis cs:6,3.597) -- (axis cs:4,2.557) -- (axis cs:2,1.441) -- cycle;
+
+  \addplot[draw=none, fill=ruledNow] coordinates {\lowB} -- (axis cs:60,18.363) -- (axis cs:2,0.903) -- cycle;
+
+  \fill[ruledBefore] (axis cs:2,0.903) -- (axis cs:60,18.363) -- (axis cs:60,0) -- (axis cs:2,0) -- cycle;
+
+  \fill[white] (axis cs:2,-1.6) rectangle (axis cs:60,0);
+  \draw[thin, black!55] (axis cs:2,0) -- (axis cs:60,0);
+
+  \draw[thick, black] (axis cs:2,0.903) -- (axis cs:60,18.363);
+  \addplot[thick, black] coordinates {\lowB};
+  \addplot[dashed, black, line width=0.95pt] coordinates {\subB};
+
+  \draw[line width=3.4pt, white] (axis cs:2,1.857) -- (axis cs:60,46.990);
+  \draw[line width=1.9pt, provedDark] (axis cs:2,1.857) -- (axis cs:60,46.990);
+  \draw[line width=3.2pt, white] (axis cs:2,1.505) -- (axis cs:60,36.425);
+  \draw[line width=1.7pt, curveBlue] (axis cs:2,1.505) -- (axis cs:60,36.425);
+
+  \node[font=\scriptsize\bfseries, text=provedDark, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.3pt, rounded corners=1pt, anchor=south, rotate=21.34] at (axis cs:33.5,27.8) {$j=0$: $2\cdot 6^s$ (exact, $100\%$ share)};
+  \node[font=\scriptsize\bfseries, text=curveBlue, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.3pt, rounded corners=1pt, anchor=south, rotate=16.82] at (axis cs:44.5,28.5) {$j=1728$: $2\cdot 4^s$ (exact)};
+
+  \node[font=\scriptsize\bfseries, text=white, align=center] at (axis cs:18.5,41.5) {Newly ruled out for $j\neq 0,1728$\\[-1pt]{\tiny no base $B>2$ (Cor.\ 1.4(2))}};
+
+  \node[font=\fontsize{5.4pt}{6.2pt}\selectfont\bfseries, text=black!90, anchor=center, rotate=10.8] at (axis cs:51.0,21.45) {Open: $O_\varepsilon((2e^\varepsilon)^s)$};
+
+  \node[font=\fontsize{6.2pt}{7.4pt}\selectfont, anchor=east, align=right, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.5pt, rounded corners=1pt] (lbB) at (axis cs:58.8,4.6) {Lower bound ($j\neq 0,1728$, Cor.\ 1.4(1)):\\[-1pt]$\ge 2^s\exp(s^{2-\sqrt{2}-o(1)})$ (base $2$ optimal)};
+  \draw[-{Stealth[length=4pt]}, thin, black] (axis cs:47.5,7.9) -- (axis cs:47.5,17.8);
+\end{axis}
+
+\begin{axis}[
+  name=iBafter, at={(pBafter.south east)}, xshift=\infGap, anchor=south west,
+  scale only axis, width=\infW, height=\mainH,
+  xmin=0, xmax=1, ymin=-1.6, ymax=50,
+  xtick={0.5}, xticklabels={base $B$}, xticklabel style={font=\scriptsize}, xtick pos=bottom, tick align=outside,
+  ytick=\empty,
+  axis on top=true, clip=false,
+]
+  \fill[ruledNow] (axis cs:0,18.062) rectangle (axis cs:1,50);
+  \fill[ruledBefore] (axis cs:0,0) rectangle (axis cs:1,18.062);
+  \fill[white] (axis cs:0,-1.6) rectangle (axis cs:1,0);
+
+  \draw[thin, black!55] (axis cs:0,0) -- (axis cs:1,0);
+  \draw[thick, black] (axis cs:0,18.062) -- (axis cs:1,18.062);
+  \draw[line width=2.4pt, white] (axis cs:0,46.689) -- (axis cs:1,46.689);
+  \draw[thick, provedDark] (axis cs:0,46.689) -- (axis cs:1,46.689);
+  \draw[line width=2.4pt, white] (axis cs:0,36.124) -- (axis cs:1,36.124);
+  \draw[thick, curveBlue] (axis cs:0,36.124) -- (axis cs:1,36.124);
+
+  \node[star, star points=5, star point ratio=2.25, fill=white, draw=white, line width=1.6pt, inner sep=3.1pt] at (axis cs:0.5,46.689) {};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.8pt, inner sep=2.6pt] at (axis cs:0.5,46.689) {};
+
+  \filldraw[fill=white, draw=white, line width=1.4pt] (axis cs:0.5,36.124) circle (3.3pt);
+  \filldraw[fill=curveBlue, draw=black, line width=0.7pt] (axis cs:0.5,36.124) circle (2.6pt);
+
+  \node[star, star points=5, star point ratio=2.25, fill=white, draw=white, line width=1.6pt, inner sep=3.1pt] at (axis cs:0.5,18.062) {};
+  \node[star, star points=5, star point ratio=2.25, fill=holdsK, draw=black, line width=0.8pt, inner sep=2.6pt] at (axis cs:0.5,18.062) {};
+
+  \node[font=\scriptsize\bfseries, anchor=west, align=left, text=provedDark] at (axis cs:1.14,46.689) {$B=6$ ($j=0$)\\[-1pt]{\tiny\color{black}$100\%$ share}};
+  \node[font=\scriptsize\bfseries, anchor=west, align=left, text=curveBlue] at (axis cs:1.14,36.124) {$B=4$ ($j=1728$)};
+  \node[font=\scriptsize\bfseries, anchor=west, align=left, text=provedDark] at (axis cs:1.14,18.062) {$B=2$ (other $j$)\\[-1pt]{\tiny\color{black}optimal base}};
+  \node[font=\tiny, anchor=west, text=black!75] at (axis cs:1.14,0.0) {$B=1$};
+\end{axis}
+
+\draw[thin] ([xshift=0.14cm, yshift=-3pt]pBafter.south east) -- ([xshift=0.21cm, yshift=3pt]pBafter.south east);
+\draw[thin] ([xshift=0.22cm, yshift=-3pt]pBafter.south east) -- ([xshift=0.29cm, yshift=3pt]pBafter.south east);
+
+\end{tikzpicture}
+\caption{Unrestricted $\mathbb{Q}$-isomorphism classes of elliptic curves with good reduction outside $S\supseteq\{2,3\}$ ($s=|S|$, Corollary~\ref{cor:elliptic}), shown on identical axes before and after this paper. \textbf{(a)~Before this paper:} the exact twist counts $2\cdot 6^s$ ($j=0$, green) and $2\cdot 4^s$ ($j=1728$, blue) were known~\cite{BM21}, and quadratic twists forced a floor $\ge 2^{s+1}$ (pale pink), but all growth rates above $2^{s+1}$ for $j\notin\{0,1728\}$ remained open (grey), so asymptotic dominance of $j=0$ was unknown. \textbf{(b)~After this paper:} Corollary~\ref{cor:elliptic}(2) rules out every base $B>2$ for $j\notin\{0,1728\}$ (upper crimson region), isolating $j=0$ ($2\cdot 6^s$, $100\%$ asymptotic share, green star $B=6$) and $j=1728$ ($2\cdot 4^s$, blue dot $B=4$) above the sharp base-$2$ band $O_\varepsilon((2e^\varepsilon)^s)$, while Corollary~\ref{cor:elliptic}(1) and Proposition~\ref{prop:lower} raise the worst-case lower bound to $2^s\exp(s^{2-\sqrt{2}-o(1)})$ (lower crimson wedge), locking the optimal remainder base at $B=2$ (green star).}
+\label{fig:elliptic}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Prior quantitative Shafarevich bounds versus the results of this paper ($s = |S|$).}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+\textbf{Setting} & \textbf{Prior state of the art} & \textbf{This paper} \\
+\midrule
+Neat pure Shimura varieties $\Sh_K(G, X)$ &
+Qualitative finiteness (Faltings/period methods) or prime-norm/height-dependent bounds~\cite{ELV23,Goe26a,LV20} &
+$\le C\,\exp(\varepsilon |P|)$ norm-free across \emph{all} extensions of degree $\le d$ unramified outside $P \cup P_0$ (Theorem~\ref{thm:shimura}) \\
+\addlinespace[3pt]
+PPAVs ($\dim g \ge 1$) \& curves ($g \ge 2$), $\Qbar$-classes &
+Qualitative finiteness over fixed $K$~\cite{Fal83}; exponential $S$-unit bounds only for $g=1$ per fixed field~\cite{BS96,Eve84} &
+$\le C\,\exp(\varepsilon s)$ simultaneously across all degree-$\le d$ extensions unramified outside $S$; varying $K$ replaces $s$ by $s + \omega(\Disc K)$ (Theorem~\ref{thm:av-curves}(1)--(2)) \\
+\addlinespace[3pt]
+Everywhere-semistable $K$-isomorphism classes &
+Qualitative finiteness over fixed $K$~\cite{Fal83}; effective bounds norm-dependent &
+$\le C_{\ssb}\,\exp(\varepsilon s)$ norm-free for all $g \ge 1$ PPAVs and $g \ge 2$ curves via $3$-adic unipotent inertia (Theorem~\ref{thm:av-curves}(3)) \\
+\addlinespace[3pt]
+Unrestricted elliptic curves over $\Q$ &
+Exact twist decomposition known~\cite{BM21}; exponential bounds only per fixed $2$-torsion field~\cite{BS96,Eve84} &
+Sharp two-term asymptotic $N_\Q(S) = 2\cdot 6^s + 2\cdot 4^s + O_\varepsilon((2e^\varepsilon)^s)$: asymptotically $100\%$ have $j = 0$, optimal error base $2$ (Corollary~\ref{cor:elliptic}) \\
+\addlinespace[3pt]
+Primitively polarized K3/HK varieties \& smooth cubic fourfolds &
+Finiteness over fixed $K$ via period maps~\cite{FLTZ22,MP15b}; conductor-dependent bounds~\cite{Goe26b} &
+$\le C\,\exp(\varepsilon s)$ via stack-level finite \'etale period transfer across all degree-$\le d$ extensions (Theorem~\ref{thm:moduli}) \\
+\addlinespace[3pt]
+Lower bounds in genus $g \ge 1$ (no Vojta input) &
+Stretched-exponential $\exp(s^{2-\sqrt{2}-o(1)})$ for $S$-units ($g=1$)~\cite{EST88,KS07} &
+Direct $\ge \exp(s^\beta)$ ($\forall\,\beta < 2-\sqrt{2}$) for curves and PPAVs in \emph{every} $g \ge 1$, ruling out polynomial bounds (Proposition~\ref{prop:lower}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Theorems}\label{sec:theorems}
+
+Throughout this paper, all heights are absolute logarithmic Weil heights as in~\cite{HS00}. For a number field $F$, we write
+\[
+d(F) \;:=\; \frac{\log |\Disc(F)|}{[F : \Q]}
+\]
+for the normalized logarithmic root discriminant. We say that a number field $F$ is \emph{unramified outside} a finite set $Q$ of rational primes if every rational prime ramifying in $F/\Q$ belongs to $Q$.
+
+Let $(G, X)$ be a pure Shimura datum over $\Q$, let $K \subset G(\A_f)$ be a neat compact open subgroup in the sense of Pink~\cite[\S0.6]{Pin90}, and let $M$ be a connected component of the canonical model $\Sh_K(G, X)$ over its connected-component field of definition $E_0 \subset \Qbar$ (a finite abelian extension of the reflex field~\cite{Del79,Mil05}). Fix a finite-type separated integral model $\mathcal{M}$ of $M$ over $\OO_{E_0}[1/N_0]$ for some integer $N_0 \ge 1$. Write $P_0$ for the fixed finite set of rational primes dividing $N_0 \cdot |\Disc(E_0)|$. For any finite set $P$ of rational primes and any integer $d \ge 1$, define the admissible counting set
+\begin{align*}
+\mathcal{I}(M, \mathcal{M}; P, d) \;:=\; \Bigl\{ x \in M(\Qbar) \;\Big|\;
+  &[E_0(x):\Q] \le d,\;\; E_0(x)/\Q \text{ unramified outside } P \cup P_0,\\
+  &x \in \mathcal{M}\!\bigl(\OO_{E_0(x)}[1/(N_0 \textstyle\prod_{p \in P} p)]\bigr) \Bigr\}.
+\end{align*}
+Replacing $\mathcal{M}$ by any other finite-type separated integral model $\mathcal{M}'$ of $M$ over $\OO_{E_0}[1/N_0']$ changes the excluded primes by a fixed finite set $P_{\mathrm{mod}}$ (as $\mathcal{M}$ and $\mathcal{M}'$ become isomorphic over $\OO_{E_0}[1/N_1]$ for some $N_1$), which only multiplies $\exp(\varepsilon |P|)$ by the constant $\exp(\varepsilon |P_{\mathrm{mod}}|)$.
+
+\begin{theorem}[Norm-Free Subexponential Integral Points on Pure Shimura Varieties]\label{thm:shimura}
+Building on Theorem~\ref{thm:oai-v} (Section~\ref{sec:upstream}), let $M$ be a connected component of a neat pure Shimura variety $\Sh_K(G, X)$ over a number field $E_0$, with a fixed finite-type separated integral model $\mathcal{M}$ over $\OO_{E_0}[1/N_0]$. For every integer $d \ge 1$ and every real $\varepsilon > 0$, there exists a constant $C = C(M, \mathcal{M}, d, \varepsilon) > 0$ such that for every finite set $P$ of rational primes,
+\[
+\#\mathcal{I}(M, \mathcal{M}; P, d) \;\le\; C(M, \mathcal{M}, d, \varepsilon)\,\exp\bigl(\varepsilon\,|P|\bigr).
+\]
+In particular, the bound is completely independent of the norms of the primes in $P$ and counts points simultaneously across the union of all number fields $E_0(x)$ of absolute degree at most $d$ unramified outside $P \cup P_0$.
+\end{theorem}
+
+Specializing Theorem~\ref{thm:shimura} to the connected fine neat Siegel moduli scheme $\mathcal{A}_{g, 3}$ over $\Z[1/3, \zeta_3]$ and combining with Torelli's theorem and unipotent inertia descent yields our main Shafarevich theorem for abelian varieties and curves.
+
+\begin{theorem}[Norm-Free Subexponential Shafarevich for Abelian Varieties and Curves]\label{thm:av-curves}
+Building on Theorem~\ref{thm:oai-v}, fix integers $g \ge 1$, $d, D \ge 1$, and a real number $\varepsilon > 0$.
+\begin{enumerate}
+\item \emph{(Varying bounded-degree extensions over fixed $K$.)} Let $K$ be a fixed number field. There exists $C = C(K, g, d, \varepsilon) > 0$ such that for every finite set $S$ of finite places of $K$, among all finite extensions $L/K$ of degree $[L:K] \le d$ unramified outside $S$ taken together, the total number of $\Qbar$-isomorphism classes of principally polarized abelian varieties of dimension $g$ over $L$---and, for $g \ge 2$, of smooth projective geometrically connected curves of genus $g$ over $L$---having good reduction at every finite place of $L$ not lying over $S$ is at most
+\[
+C(K, g, d, \varepsilon)\,\exp\bigl(\varepsilon\,|S|\bigr).
+\]
+\item \emph{(Varying base field $K$ of bounded degree.)} There exists $C' = C'(D, g, d, \varepsilon) > 0$ such that for every number field $K$ with $[K:\Q] \le D$ and every finite set $S$ of finite places of $K$, the corresponding total count across all degree-$\le d$ extensions $L/K$ unramified outside $S$ is at most
+\[
+C'(D, g, d, \varepsilon)\,\exp\!\Bigl(\varepsilon\bigl(|S| + \omega(\Disc(K))\bigr)\Bigr),
+\]
+where $\omega(\Disc(K))$ is the number of distinct rational primes dividing $\Disc(K)$.
+\item \emph{(Everywhere-semistable $K$-isomorphism classes over a fixed field $K$.)} For a fixed number field $K$, there exists $C_{\ssb} = C_{\ssb}(K, g, \varepsilon) > 0$ such that for every finite set $S$ of finite places of $K$, the number of $K$-isomorphism classes of principally polarized abelian varieties of dimension $g$ over $K$---and, for $g \ge 2$, of smooth projective geometrically connected curves of genus $g$ over $K$---that have good reduction outside $S$ and semistable reduction at every finite place of $K$ is at most
+\[
+C_{\ssb}(K, g, \varepsilon)\,\exp\bigl(\varepsilon\,|S|\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Contrast with arbitrary twists]\label{rem:twists}
+Part~(3) does not extend to arbitrary (non-semistable) $K$-isomorphism classes: fixing a single elliptic curve $E/\Q$ (or hyperelliptic curve $C/\Q$) with good reduction outside $S_0$, its quadratic twists by squarefree integers supported on $S \setminus \{2\}$ all have good reduction outside $S \cup S_0 \cup \{2\}$ and already produce at least $2^{|S| - O(1)}$ distinct $\Q$-isomorphism classes within a single geometric class (up to a bounded factor from the fixed finite geometric automorphism group). Everywhere semistability (in fact, semistability at all finite places $v \nmid 3$ already suffices in Section~\ref{sec:proof-shaf}) forces unipotent inertia action on $3$-adic Tate modules, trapping all twist fields inside a single finite extension $K_g/K$ independent of $S$.
+\end{remark}
+
+For unrestricted $K$-isomorphism classes of elliptic curves, Best and Matschke~\cite[\S1.1, Table~1]{BM21} recorded the exact exceptional-twist decomposition over $\Q$ for the first $n$ primes and computed extensive databases for small $n$ (where for $n = 6$ the $j = 0$ contribution $2\cdot 6^6 = 93{,}312$ is still only about $2\%$ of the over $4.57 \times 10^6$ curves found). Combining that exact twist identity with our uniform subexponential $j$-invariant bound in Theorem~\ref{thm:av-curves}(1) ($g = 1, d = 1$) turns the twist decomposition into a sharp two-term asymptotic expansion as $|S| \to \infty$, proving that $j = 0$ ultimately accounts for asymptotically $100\%$ of all curves uniformly in the primes in $S$.
+
+\begin{corollary}[Exact Twist Identity and Sharp Two-Term Asymptotic for Elliptic Curves]\label{cor:elliptic}
+Fix a number field $K$ of signature $(r_1, r_2)$. For any finite set $S$ of $s = |S|$ finite places of $K$ containing all places above $2$ and $3$, let $N_K(S)$ denote the number of all $K$-isomorphism classes of elliptic curves over $K$ with good reduction outside $S$, let $J_K(S)$ denote the number of distinct $j$-invariants among them, and set
+\[
+H_m \;:=\; m^{s + r_1 + r_2 - 1}\, |\mu_m(K)|\, |\Cl(\OO_{K, S})[m]| \qquad (m \in \{2, 4, 6\}).
+\]
+\begin{enumerate}
+\item \emph{(Exact identity and lower bound, without Theorem~\ref{thm:oai-v}.)} Directly from exact twist counting,
+\[
+N_K(S) \;=\; H_6 + H_4 + H_2\bigl(J_K(S) - 2\bigr).
+\]
+Moreover, over $K = \Q$, along the arbitrarily large prime sets of Proposition~\ref{prop:lower} ($g = 1$, padded with $\{2, 3\}$), the ratio $H_2(J_\Q(S) - 2) / 2^s$ grows faster than every polynomial in $s$, so the exponential base $2$ of the non-$\{0, 1728\}$ term cannot be lowered.
+\item \emph{(Subexponential remainder via Theorem~\ref{thm:oai-v}.)} Building on Theorem~\ref{thm:oai-v}, for every $\varepsilon > 0$ one has, uniformly in the primes in $S$,
+\[
+N_K(S) \;=\; H_6 + H_4 + O_{K, \varepsilon}\!\bigl((2 e^\varepsilon)^s\bigr),
+\]
+and in particular over $K = \Q$ (with $\{2, 3\} \subseteq S$),
+\[
+N_\Q(S) \;=\; 2 \cdot 6^s + 2 \cdot 4^s + O_\varepsilon\!\bigl((2 e^\varepsilon)^s\bigr).
+\]
+Consequently, as $|S| \to \infty$, the proportion of unrestricted $K$-isomorphism classes of elliptic curves over $K$ with good reduction outside $S$ having $j = 0$ tends to $1$, uniformly in the primes in $S$.
+\end{enumerate}
+\end{corollary}
+
+Beyond $\mathcal{A}_g$ and $\mathcal{M}_g$, Theorem~\ref{thm:shimura} transfers directly to arbitrary separated finite-type Deligne--Mumford moduli stacks carrying a finite \'etale stack cover with a quasi-finite algebraic period morphism into a neat pure Shimura variety.
+
+\begin{theorem}[Period Transfer on Moduli Stacks: Polarized Hyperk\"ahler Varieties, K3 Surfaces, and Smooth Cubic Fourfolds]\label{thm:moduli}
+Building on Theorem~\ref{thm:oai-v}, let $\mathcal{F}$ be a separated Deligne--Mumford stack of finite type over a number field $E_0$, with a fixed finitely presented spread $\widetilde{\mathcal{F}}$ over $\OO_{E_0}[1/N_0]$ (having quasi-compact, quasi-separated diagonal, Deligne--Mumford after shrinking). Suppose that over a fixed finite extension $E_1/E_0$ there exist a representable finite \'etale surjection of stacks $\mathcal{F}' \to \mathcal{F}_{E_1}$ and an algebraic morphism $\Phi : \mathcal{F}' \to M$ to a neat pure Shimura variety $M$ over $E_1$ whose geometric fibers have dimension zero. Then for every $d \ge 1$ and $\varepsilon > 0$, there exists $C(\mathcal{F}, \widetilde{\mathcal{F}}, d, \varepsilon) > 0$ such that for every finite set $P$ of rational primes, the total number of $\Qbar$-isomorphism classes of objects of $\mathcal{F}$ defined over all extensions $L/E_0$ with $[L:\Q] \le d$ unramified outside $P \cup P_0$ that extend to $\OO_{L}[1/(N_0 \prod_{p \in P} p)]$-points of $\widetilde{\mathcal{F}}$ is at most $C(\mathcal{F}, \widetilde{\mathcal{F}}, d, \varepsilon)\,\exp(\varepsilon |P|)$.
+
+In particular, for every fixed number field $K$, degree bound $d \ge 1$, and $\varepsilon > 0$, the norm-free bound $C \exp(\varepsilon |S|)$ holds across all degree-$\le d$ extensions $L/K$ unramified outside $S$ for the $\Qbar$-isomorphism classes of:
+\begin{enumerate}
+\item primitively polarized hyperk\"ahler varieties $(X, \lambda)$---including primitively polarized K3 surfaces---of fixed dimension $2n$ and fixed top self-intersection $\lambda^{2n}$ (in particular, fixed deformation type and Beauville--Bogomolov degree, which fix $(2n, \lambda^{2n})$ via the Fujiki relation, covering all second Betti numbers $b_2 \ge 3$) that extend to a fixed integral spread of the polarized moduli stack outside $S$;
+\item smooth cubic fourfolds $X \subset \PP^5$ extending to smooth cubic hypersurfaces over $\OO_{L, S}$ outside $S$.
+\end{enumerate}
+(We do not assert an automatic extension to unpolarized K3 or Enriques surfaces; see Remark~\ref{rem:unpolarized}.)
+\end{theorem}
+
+Finally, in Section~\ref{sec:lower} (Proposition~\ref{prop:lower}), we show directly---without invoking Theorem~\ref{thm:oai-v}---via the hyperelliptic families $y^2 = x(x^g - 1)(x^g - t)$ and Konyagin--Soundararajan~\cite{KS07} that for every $g \ge 1$ and every $\beta < 2 - \sqrt{2}$, there exist arbitrarily large finite sets $S$ of rational primes admitting at least $\exp(|S|^\beta)$ pairwise $\Qbar$-nonisomorphic smooth projective curves of genus $g$ (and principally polarized abelian varieties of dimension $g$) over $\Q$ with good reduction outside $S$, ruling out polynomial-in-$|S|$ bounds in every dimension.
+
+\subsection{Upstream Input: Bounded-Degree Truncated Vojta Inequality}\label{sec:upstream}
+
+Our proof builds on a single upstream theorem from the recent preprint~\cite[Theorem~A, pp.~2--3]{OAI-V} (OpenAI, December 11, 2026, commit \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1} of \texttt{openai/math}), whose exact statement we record here so that its role is completely transparent and separated from our own deductions.
+
+\begin{theorem}[Bounded-Degree Truncated Vojta Inequality; OpenAI~{\cite[Theorem~A, p.~2]{OAI-V}}]\label{thm:oai-v}
+Let $X$ be a smooth, proper, integral variety over a number field $K$, let $D \subset X$ be a reduced divisor with geometric normal crossings (possibly empty), and let $A$ be a big line bundle on $X$. Fix a finite set $S_0$ of places of $K$ containing the archimedean places, a proper model $\mathcal{X}$ of $X$ over $\OO_{K, S_0}$, a closed subscheme $\mathcal{D} \subset \mathcal{X}$ of generic support $D$, Weil height functions $h_{K_X + D}$ and $h_A$ on $X(\overline{K})$, an integer $r \ge 1$, and a real number $\eta > 0$. Then there exist a proper closed $K$-subset $Z \subsetneq X$ containing $D$ and a constant $C_V = C_V(X, D, A, \mathcal{X}, \mathcal{D}, S_0, h_{K_X + D}, h_A, r, \eta)$ such that for every $x \in (X \setminus Z)(\overline{K})$ with $F = K(x)$ and $[F : K] \le r$,
+\begin{equation}\label{eq:vojta}
+h_{K_X + D}(x) \;\le\; d(F) + N^{(1)}_{S_0, F}(D, x) + \eta\, h_A(x) + C_V,
+\end{equation}
+where
+\[
+N^{(1)}_{S_0, F}(D, x) \;:=\; \frac{1}{[F:\Q]} \sum_{\substack{w \nmid S_0 \\ x \bmod w \in \mathcal{D}}} \log \#\kappa(w)
+\]
+counts every finite place $w$ of $F$ not above $S_0$ where the unique $\OO_{F, w}$-extension of $x$ reduces into $\mathcal{D}$ once, irrespective of its contact multiplicity (even at crossings of components of $\mathcal{D}$).
+\end{theorem}
+
+As noted in~\cite[\S1.1, p.~2, final paragraph]{OAI-V}, Theorem~A is formulated for specified projective height presentations and rational $\eta > 0$; allowing an unspecified additive constant $C_V = O(1)$ depending on the chosen Weil height functions yields~\eqref{eq:vojta} for arbitrary Weil heights and arbitrary real $\eta > 0$ (bracketing real $\eta$ between two positive rationals, taking the union of the two proper exceptional sets and the larger constant, and choosing the lower or upper rational according to the sign of $h_A(x)$). In our proof (Section~\ref{sec:stepD}), we apply~\eqref{eq:vojta} only on a smooth projective variety $T$ with a \emph{rational} tolerance $\eta = 1/m$.
+
+\begin{remark}[Exact load-bearing features of~\cite{OAI-V}]\label{rem:loadbearing}
+Theorem~\ref{thm:shimura} invokes Theorem~\ref{thm:oai-v} exactly once (Proposition~\ref{prop:power-height}, Step~4), on $(T, \Delta_T, A_T)$ over $E_n$ with degree bound $r_n = d_{B'} d^n$ and $\dim T = \dim B' + n r_{\mathrm{fib}}$, where $r_{\mathrm{fib}} := \dim Y_b$ is the minimal fiber dimension of Section~\ref{sec:stepB}; every other result depending on~\cite{OAI-V} enters solely through Theorem~\ref{thm:shimura}. Precisely three features of~\cite[Theorem~A]{OAI-V} are load-bearing: \textbf{(L1)}~the absolute root discriminant $d(F)$ carries a coefficient bounded independently of $n$ (Theorem~\ref{thm:oai-v} supplies coefficient $1$ uniformly across all dimensions $\dim T$ and degree bounds $r_n$); \textbf{(L2)}~the truncated counting function $N^{(1)}_{S_0, F}(\Delta_T, t)$ counts each contact place at most once across the entire SNC boundary $\Delta_T$, crossings included; and \textbf{(L3)}~a single proper closed exceptional locus $Z \subsetneq T$ suffices for all algebraic points of degree $\le r_n$. Computability of $C_V$ and $Z$ (\textbf{L4}) is not used anywhere in this paper.
+\end{remark}
+
+\subsection{Outline of the Proof}\label{sec:outline}
+
+The proof of Theorem~\ref{thm:shimura} proceeds in five stages (Sections~\ref{sec:stepA}--\ref{sec:stepE}). First, finite unramified prolongation (Lemma~\ref{lem:prolongation}), adjoint-factor reduction (Proposition~\ref{prop:adjoint}), and Andr\'e's normality theorem reduce to a Hodge-generic subvariety $Z$ of a neat $\Q$-simple adjoint Shimura variety with Zariski-dense monodromy (Proposition~\ref{prop:monodromy}). Second, assuming failure of~\eqref{eq:subvar}, minimizing fiber dimension and then base dimension produces a minimal Chow family $Y_b \subset \overline{Z}$ with witness sets $\mathcal{X}_m$ growing faster than $\exp(\varepsilon_0 |P_m|)$ (Lemma~\ref{lem:minimal}). Third, simple monodromy forces maximal variation of the klt log canonical models $(W_b, A_b)$ of $(V_b, a D_b)$ (Proposition~\ref{prop:maxvar}), so Kov\'acs--Patakfalvi bigness and Ascher--Turchet log-canonical fiber powers yield a smooth $n$-fold model $(T, \Delta_T)$ with \emph{zero interior markings} on which Theorem~\ref{thm:oai-v} gives a linear-in-$n$ height inequality $c'\sum_{i=1}^n (1 + h_{\overline{M}}(x_i) + h_{B'}(b')) \le d(F) + N^{(1)}_{S_n, F}(\Delta_T, t) + O_n(1)$ with $c' > 0$ independent of $n$ (Proposition~\ref{prop:power-height}). Fourth, finite-pool pruning (Lemma~\ref{lem:compression}) extracts a large subset $\mathcal{P}_m^* \subseteq \mathcal{X}_m$ whose \emph{union} of ramification and boundary-contact primes has total log-weight $O(\delta^{-1} \min_{\mathcal{P}_m^*} h)$, while Serre's tame-and-wild different bound bounds both $d(F)$ and $N^{(1)}_{S_n, F}$ by that single union weight independently of $n$ (Lemma~\ref{lem:compositum}). Finally, choosing $n$ large enough so $c' n$ beats the $n$-independent compression and base-parameter constants forces all high-height $n$-tuples into the proper exceptional locus $Z_{n, b'_m}$, and longest-proper-slice descent (Lemma~\ref{lem:descent}) traps the survivors inside a bounded-degree proper subvariety $W_m \subsetneq Y_{b'_m}$, contradicting minimality of the fiber dimension. Section~\ref{sec:corollaries} deduces Theorems~\ref{thm:av-curves} and~\ref{thm:moduli}, Corollary~\ref{cor:elliptic}, and the direct lower bounds in Proposition~\ref{prop:lower}.
+
+\section{Step A: Finite Unramified Prolongation and Reduction to Simple Monodromy}\label{sec:stepA}
+
+In this section we reduce Theorem~\ref{thm:shimura} to the case of a Hodge-generic irreducible closed subvariety $Z$ of a neat pure Shimura variety with $\Q$-simple adjoint group $G$, establishing finite unramified prolongation across self-intersections and Zariski-dense monodromy on $Z^{\sm}$.
+
+\subsection{Finite Unramified Prolongation and Functoriality}\label{sec:prolongation}
+
+\begin{lemma}[Finite unramified prolongation]\label{lem:prolongation}
+Let $f : M' \to M$ be a finite unramified morphism of smooth quasi-projective varieties over a number field $E_0$. Let $\mathcal{M}'$ and $\mathcal{M}$ be finite-type separated models of $M'$ and $M$ over $\OO_{E_0}[1/N_0]$. Then there exist an integer $N_1 \ge 1$ divisible by $N_0$ and an integer $\delta_f \ge 1$ (depending only on $f, \mathcal{M}', \mathcal{M}$) such that for every finite set $P$ of rational primes, every $d \ge 1$, every $x \in \mathcal{I}(M, \mathcal{M}; P, d) \cap f(M'(\Qbar))$, and every $x' \in M'(\Qbar)$ with $f(x') = x$, we have:
+\begin{enumerate}
+\item $[E_0(x') : E_0(x)] \le \delta_f$, hence $[E_0(x') : \Q] \le \delta_f d$;
+\item $E_0(x') / E_0(x)$ is unramified at every finite place $v$ of $E_0(x)$ not dividing $N_1 \prod_{p \in P} p$;
+\item $x'$ extends to an $\OO_{E_0(x')}[1/(N_1 \prod_{p \in P} p)]$-point of $\mathcal{M}'$.
+\end{enumerate}
+In particular, setting $P_1 := \{p \mid N_1 \cdot |\Disc(E_0)|\}$, every preimage $x' \in f^{-1}(x)$ lies in $\mathcal{I}(M', \mathcal{M}'; P \cup P_1, \delta_f d)$.
+\end{lemma}
+
+\begin{proof}
+Since $f : M' \to M$ is finite and unramified over $E_0$ ($\Omega^1_{M'/M} = 0$), spreading out over $\Spec \OO_{E_0}[1/N_0]$ (\cite[\S\S8.8, 8.10]{EGAIV3}, \cite[Prop.~17.7.8]{EGAIV4}) yields a multiple $N_1$ of $N_0$ such that $f$ extends to a finite unramified morphism $f : \mathcal{M}'[1/N_1] \to \mathcal{M}[1/N_1]$ over $\OO_{E_0}[1/N_1]$. By finiteness and finite presentation, the fiber lengths $\dim_{\kappa(y)} \OO_{f^{-1}(y)}$ are uniformly bounded by an integer $\delta_f \ge 1$.
+
+Let $x \in \mathcal{I}(M, \mathcal{M}; P, d)$ and $x' \in M'(\Qbar)$ with $f(x') = x$. Assertion~(1) is immediate because $\Spec E_0(x')$ is a point of the finite $E_0(x)$-scheme $f^{-1}(x)$, so $[E_0(x') : E_0(x)] \le \delta_f$.
+
+For~(3), let $w$ be any finite place of $E_0(x')$ lying over a place $v$ of $E_0(x)$ with $v \nmid N_1 \prod_{p \in P} p$. By hypothesis on $x$, the point $x$ extends to $\tilde{x}_v : \Spec \OO_{E_0(x), v} \to \mathcal{M}[1/N_1]$, hence also over $\OO_{E_0(x'), w}$. Since $f : \mathcal{M}'[1/N_1] \to \mathcal{M}[1/N_1]$ is finite, it is proper, so the valuative criterion of properness supplies a unique extension $\tilde{x}'_w : \Spec \OO_{E_0(x'), w} \to \mathcal{M}'[1/N_1]$ lifting $\tilde{x}_v$ and agreeing with $x'$ at the generic point. Because $\mathcal{M}'[1/N_1]$ is separated and of finite type, these local sections glue uniquely over all $w \nmid N_1 \prod_{p \in P} p$ to an $\OO_{E_0(x')}[1/(N_1 \prod_{p \in P} p)]$-point of $\mathcal{M}'$.
+
+For~(2), fix a finite place $v$ of $E_0(x)$ with $v \nmid N_1 \prod_{p \in P} p$. Let $R := \OO_{E_0(x), v}^{\sh}$ be the strict Henselization of $\OO_{E_0(x), v}$, with fraction field $K = \Frac(R)$ and algebraically closed residue field $\bar{k}$. Fix an algebraic closure $\overline{K}$ of $K$, and let $E_0(x') \hookrightarrow \overline{K}$ be an \emph{arbitrary} embedding over $E_0(x)$ (equivalently, chosen in turn over every place $w \mid v$ of $E_0(x')$), setting $L := K \cdot E_0(x') \subset \overline{K}$. Since $R$ is a Henselian DVR with algebraically closed residue field $\bar{k}$, the integral closure $\OO_L$ of $R$ in $L$ is a local DVR with residue field $\bar{k}$, and by~(3) the point $x'$ extends to $\tilde{x}' : \Spec \OO_L \to \mathcal{M}'[1/N_1]$ over $\tilde{x}_v|_R : \Spec R \to \mathcal{M}[1/N_1]$.
+
+Let $\sigma \in I_v := \Gal(\overline{K}/K)$ be any element of the inertia group, and put $L' := L \cdot \sigma(L) \subset \overline{K}$, with local integral closure $\OO_{L'}$ (still with residue field $\bar{k}$). Pulling back $\tilde{x}'$ and $\sigma(\tilde{x}')$ to $\Spec \OO_{L'}$ yields two morphisms $\tilde{x}', \sigma(\tilde{x}') : \Spec \OO_{L'} \to \mathcal{M}'[1/N_1]$ satisfying $f \circ \tilde{x}' = f \circ \sigma(\tilde{x}') = \tilde{x}_v|_{\OO_{L'}}$, hence a morphism
+\[
+(\tilde{x}', \sigma(\tilde{x}')) : \Spec \OO_{L'} \longrightarrow \mathcal{M}'[1/N_1] \times_{\mathcal{M}[1/N_1]} \mathcal{M}'[1/N_1].
+\]
+Because $\sigma \in I_v$ acts trivially on $\bar{k}$, the two morphisms $\tilde{x}'$ and $\sigma(\tilde{x}')$ agree on the unique closed point $\Spec \bar{k}$ of $\Spec \OO_{L'}$, so $(\tilde{x}', \sigma(\tilde{x}'))$ sends the closed point into the diagonal $\Delta(\mathcal{M}'[1/N_1])$. Because $f : \mathcal{M}'[1/N_1] \to \mathcal{M}[1/N_1]$ is unramified, the diagonal $\Delta : \mathcal{M}'[1/N_1] \to \mathcal{M}'[1/N_1] \times_{\mathcal{M}[1/N_1]} \mathcal{M}'[1/N_1]$ is an \emph{open immersion}~\cite[Thm.~17.4.2]{EGAIV4}. Since $\Spec \OO_{L'}$ is local and its closed point maps into the open subscheme $\Delta(\mathcal{M}'[1/N_1])$, the entire scheme $\Spec \OO_{L'}$ maps into $\Delta(\mathcal{M}'[1/N_1])$, forcing $\sigma(\tilde{x}') = \tilde{x}'$ and hence $\sigma(x') = x'$. Since $\sigma \in I_v$ was arbitrary, $L = K$, so $E_0(x')/E_0(x)$ is unramified above $v$.
+\end{proof}
+
+\begin{remark}\label{rem:prolongation}
+Lemma~\ref{lem:prolongation} requires neither that $f$ be \'etale onto its image nor that $f(M')$ be normal; in particular, it applies directly to finite unramified parametrizations of special subvarieties across self-intersections.
+\end{remark}
+
+\begin{lemma}[Forward functoriality and base extension]\label{lem:functoriality}
+Let $\psi : M_1 \to M_2$ be a morphism of smooth quasi-projective varieties over a number field $E_0$, with finite-type separated integral models $\mathcal{M}_1, \mathcal{M}_2$ over $\OO_{E_0}[1/N_0]$. Then there exists a multiple $N_2$ of $N_0$ such that for every finite set $P$ of rational primes and every $d \ge 1$, setting $P_2 := \{p \mid N_2 \cdot |\Disc(E_0)|\}$, we have
+\[
+\psi\bigl(\mathcal{I}(M_1, \mathcal{M}_1; P, d)\bigr) \;\subseteq\; \mathcal{I}(M_2, \mathcal{M}_2; P \cup P_2, d).
+\]
+Likewise, enlarging the base field $E_0$ to a finite extension $E_1/E_0$ satisfies $\mathcal{I}_{E_0}(M, \mathcal{M}; P, d) \subseteq \mathcal{I}_{E_1}(M_{E_1}, \mathcal{M}_{E_1}; P \cup P_{E_1}, [E_1:E_0]\, d)$, where $P_{E_1}$ is the fixed finite set of rational primes ramifying in $E_1/\Q$.
+\end{lemma}
+
+\begin{proof}
+Spread $\psi$ out to a morphism $\psi : \mathcal{M}_1[1/N_2] \to \mathcal{M}_2[1/N_2]$ for a suitable multiple $N_2$ of $N_0$. Let $x \in \mathcal{I}(M_1, \mathcal{M}_1; P, d)$ and put $y := \psi(x)$, $L_1 := E_0(x)$, and $L_2 := E_0(y) \subseteq L_1$. Then $[L_2 : \Q] \le [L_1 : \Q] \le d$ and $L_2/\Q$ is unramified outside $P \cup P_2$. Fix any finite place $v$ of $L_2$ with $v \nmid N_2 \prod_{p \in P} p$, pick a place $w \mid v$ of $L_1$, and let $R_2 := \OO_{L_2, v} \subset R_1 := \OO_{L_1, w}$. Composing the $R_1$-extension of $x$ with $\psi$ gives a morphism $s : \Spec R_1 \to \mathcal{M}_2[1/N_2]$ whose generic fiber factors through $y : \Spec L_2 \to M_2$. Choosing any affine open neighborhood $\Spec A \subseteq \mathcal{M}_2[1/N_2]$ containing the image of the closed point of $\Spec R_1$, the entire local scheme $\Spec R_1$ maps into $\Spec A$, corresponding to a ring homomorphism $A \to R_1$ whose image in $L_1$ lies inside $L_2$ (since the generic fiber is $y \in M_2(L_2)$). Because normalized additive valuations satisfy $\ord_w(z) = e(w/v)\ord_v(z)$ for every $z \in L_2^\times$, we have $R_1 \cap L_2 = R_2$, so $A \to R_1$ factors through $R_2$, defining a morphism $\Spec R_2 \to \mathcal{M}_2[1/N_2]$ extending $y$. (Equivalently, $R_2 \to R_1$ is faithfully flat and the two pullbacks of $s$ to $R_1 \otimes_{R_2} R_1$ agree on the generic fiber, hence everywhere by $R_2$-torsion-freeness and separatedness of $\mathcal{M}_2[1/N_2]$.) Patching over all $v \nmid N_2 \prod_{p \in P} p$ by separatedness shows $y \in \mathcal{I}(M_2, \mathcal{M}_2; P \cup P_2, d)$. Base extension to $E_1$ is immediate from $[E_1(x):\Q] \le [E_1:E_0][E_0(x):\Q]$ and ramification of composita.
+\end{proof}
+
+\subsection{Reduction to \texorpdfstring{$\Q$}{Q}-Simple Adjoint Shimura Varieties}\label{sec:adjoint}
+
+\begin{proposition}[Adjoint-factor reduction]\label{prop:adjoint}
+Suppose Theorem~\ref{thm:shimura} holds for every connected component of every neat pure Shimura variety whose underlying algebraic group $G$ is $\Q$-simple and adjoint (of symmetric-domain dimension at most $\dim M$). Then Theorem~\ref{thm:shimura} holds for every connected component $M$ of every neat pure Shimura variety $\Sh_K(G, X)$.
+\end{proposition}
+
+\begin{proof}
+If $\dim M = 0$, then $M(\Qbar)$ is a single point and Theorem~\ref{thm:shimura} holds trivially with $C = 1$. Assume $\dim M \ge 1$.
+
+Let $(G^{\ad}, X^{\ad})$ be the adjoint Shimura datum associated to $(G, X)$, with canonical homomorphism $\ad : G \to G^{\ad}$, and decompose the $\Q$-adjoint semisimple group into its $\Q$-simple factors:
+\[
+G^{\ad} \;=\; \prod_{j=1}^m G_j, \qquad (G^{\ad}, X^{\ad}) \;=\; \prod_{j=1}^m (G_j, X_j).
+\]
+Choose neat compact open subgroups $K_j \subset G_j(\A_f)$ for $j = 1, \dots, m$ (for instance, taking principal congruence levels sufficiently deep at one common auxiliary prime $\ell \ge 3$), so $K^{\ad} := \prod_{j=1}^m K_j \subset G^{\ad}(\A_f)$ is neat. Set $K' := K \cap \ad^{-1}(K^{\ad})$, a finite-index neat compact open subgroup of $K$. Passing to a finite extension $E_1/E_0$ (using Lemma~\ref{lem:functoriality}), we may assume that every connected component $M'$ of $\Sh_{K'}(G, X)$ mapping to $M$ and the corresponding connected component $M^{\ad} = \prod_{j=1}^m M_j$ of $\Sh_{K^{\ad}}(G^{\ad}, X^{\ad})$ are defined over $E_1$, where each $M_j$ is a connected component of $\Sh_{K_j}(G_j, X_j)$ over $E_1$.
+
+Fix finite-type separated integral models $\mathcal{M}'$ of $M'$ and $\mathcal{M}_j$ of $M_j$ over $\OO_{E_1}[1/N_0']$, taking the product model $\mathcal{M}^{\ad} = \prod_{j=1}^m \mathcal{M}_j$. There is a diagram of finite \'etale morphisms over $E_1$:
+\[
+M \;\xleftarrow{\;\pi\;}\; M' \;\xrightarrow{\;\psi\;}\; M^{\ad} \;=\; \prod_{j=1}^m M_j.
+\]
+Here $\pi$ is finite \'etale because $K' \le K$ has finite index and both are neat. For $\psi$, write $M'(\C) = \Gamma' \backslash X^+$ and $M^{\ad}(\C) = \Gamma^{\ad} \backslash X^+$, where $\Gamma' \subset G(\Q)_+$ and $\Gamma^{\ad} = \prod_{j=1}^m \Gamma_j \subset G^{\ad}(\Q)_+$ are arithmetic congruence subgroups. Let $\overline{\Gamma}' := \ad(\Gamma') \subset \Gamma^{\ad}$ denote the effective arithmetic subgroup acting faithfully on $X^+$ (note that $\Gamma' \cap Z(G)(\Q)$ acts trivially on $X^+$ and may contain infinite central units even at neat level). Because $\ad|_{G^{\der}} : G^{\der} \to G^{\ad}$ is a central isogeny of semisimple $\Q$-groups, $\overline{\Gamma}'$ contains the projection of an arithmetic lattice from $G^{\der}(\Q)_+$ and is therefore commensurable with $\Gamma^{\ad}$, giving $[\Gamma^{\ad} : \overline{\Gamma}'] < \infty$. Since $K'$ and $K^{\ad}$ are neat, both $\overline{\Gamma}'$ and $\Gamma^{\ad}$ are torsion-free and act freely on $X^+$, so $\psi : M' \to M^{\ad}$ is a finite \'etale cover of degree $[\Gamma^{\ad} : \overline{\Gamma}']$.
+
+Applying Lemma~\ref{lem:prolongation} to the finite \'etale (hence finite unramified) surjection $\pi : M' \to M$ (taking the finite union over the finitely many connected components $M'$ lying over $M$), every point $x \in \mathcal{I}(M, \mathcal{M}; P, d)$ lifts to at least one $x' \in \mathcal{I}(M', \mathcal{M}'; P \cup P_1, d_1)$ for fixed $P_1, d_1$. Applying Lemma~\ref{lem:functoriality} to $\psi : M' \to \prod_{j=1}^m M_j$, each $x'$ maps into $\mathcal{I}(\prod_{j=1}^m M_j, \prod_{j=1}^m \mathcal{M}_j; P \cup P_2, d_1)$, with at most $\deg(\psi)$ preimages per target point.
+
+Each factor $M_j$ ($j = 1, \dots, m$) has $\Q$-simple adjoint group $G_j$ and symmetric-domain dimension $\dim M_j \le \dim M$ (note that a factor with trivial Hodge projection has $\dim M_j = 0$, hence $\# M_j(\Qbar) = 1$). Projecting onto each factor $M_j$ (via Lemma~\ref{lem:functoriality}) shows that any $y = (y_1, \dots, y_m) \in \mathcal{I}(\prod_{j=1}^m M_j; P \cup P_2, d_1)$ satisfies $y_j \in \mathcal{I}(M_j, \mathcal{M}_j; P \cup P_3, d_1)$ for every $j$. Applying the hypothesis of the proposition to each $M_j$ with rate $\varepsilon / m$ gives
+\[
+\#\mathcal{I}\!\left(\prod_{j=1}^m M_j; P \cup P_2, d_1\right) \;\le\; \prod_{j=1}^m \#\mathcal{I}(M_j; P \cup P_3, d_1) \;\le\; \prod_{j=1}^m C_j \exp\!\left(\frac{\varepsilon}{m} |P \cup P_3|\right) \;\le\; C' \exp(\varepsilon |P|),
+\]
+and multiplying by $\deg(\psi)$ bounds $\#\mathcal{I}(M, \mathcal{M}; P, d) \le C'' \exp(\varepsilon |P|)$.
+\end{proof}
+
+\subsection{Induction on Subvariety Dimension, Special Subvarieties, and Simple Monodromy}\label{sec:monodromy}
+
+By Proposition~\ref{prop:adjoint}, we assume henceforth that $M = \Gamma \backslash X^+$ is a connected component of a neat pure Shimura variety $\Sh_K(G, X)$ over $E_0$ with \emph{$G$ a $\Q$-simple adjoint algebraic group} and $\dim M \ge 1$, and by outer induction on $\dim X^+$ that Theorem~\ref{thm:shimura} holds for every neat pure Shimura variety of strictly smaller symmetric-domain dimension.
+
+To prove Theorem~\ref{thm:shimura} for $M$, we argue by inner induction on $\dim Z \ge 0$ that for every irreducible closed subvariety $Z \subseteq M_{\Qbar}$ (defined over a finite extension $E_1/E_0$), every $d \ge 1$, and every $\varepsilon > 0$, there exists $C = C(M, \mathcal{M}, Z, d, \varepsilon)$ such that
+\begin{equation}\label{eq:subvar}
+\#\bigl(\mathcal{I}(M, \mathcal{M}; P, d) \cap Z(\Qbar)\bigr) \;\le\; C \exp(\varepsilon |P|) \qquad \text{for all finite sets } P \text{ of rational primes.}
+\end{equation}
+Taking $Z = M$ yields Theorem~\ref{thm:shimura}. The base case $\dim Z = 0$ is immediate ($\# Z(\Qbar) = 1$). Assume $\dim Z \ge 1$ and that~\eqref{eq:subvar} holds for all irreducible closed subvarieties of $M_{\Qbar}$ of dimension strictly less than $\dim Z$.
+
+\begin{proposition}[Special-subvariety elimination and Zariski-dense simple monodromy]\label{prop:monodromy}
+Let $M = \Gamma \backslash X^+$ be a connected component of a neat pure Shimura variety with $\Q$-simple adjoint group $G$, and let $Z \subseteq M_{\Qbar}$ be an irreducible closed subvariety of dimension $\ge 1$.
+\begin{enumerate}
+\item \emph{(Non-Hodge-generic case.)} If $Z$ is contained in a proper special subvariety $S' \subsetneq M_{\Qbar}$, then~\eqref{eq:subvar} holds for $Z$ by the outer induction hypothesis on $\dim X^+$ and Lemma~\ref{lem:prolongation}.
+\item \emph{(Hodge-generic case---simple monodromy.)} If $Z$ is Hodge-generic in $M$ (contained in no proper special subvariety of $M_{\Qbar}$), let $Z^{\sm} \subseteq Z$ be its smooth locus and let $\rho : \pi_1(Z^{\sm}(\C)) \to \Gamma \subset G(\Q)$ be the topological monodromy representation (induced by the universal cover $X^+ \to \Gamma \backslash X^+$). Then $\rho(\pi_1(Z^{\sm}(\C)))$ is Zariski-dense in $G$. Moreover, for any smooth connected complex algebraic variety $U$ and any dominant morphism $e : U \to Z^{\sm}$, the pulled-back monodromy image $\rho(e_* \pi_1(U(\C)))$ is also Zariski-dense in $G$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Suppose $Z \subseteq S' \subsetneq M_{\Qbar}$ for a proper special subvariety $S'$. By definition of special subvarieties~\cite[\S2]{UY11}, \cite{Moo98}, there exist a Shimura subdatum $(H, X_H) \hookrightarrow (G, X)$ with $\dim X_H^+ < \dim X^+$ (note $\dim X_H^+ = 0$ would force $\dim Z = 0$), a finite adelic element $g \in G(\A_f)$, and a neat compact open subgroup $K_H \subseteq H(\A_f) \cap g K g^{-1}$ such that $S'$ is the image of a connected component $M_H = \Gamma_H \backslash X_H^+$ of $\Sh_{K_H}(H, X_H)$ under the Hecke-translated algebraic morphism
+\[
+\phi : M_H \longrightarrow M, \qquad [h, a]_{K_H} \longmapsto [h, a g]_K,
+\]
+defined over a finite extension $E_1/E_0$ (using Lemma~\ref{lem:functoriality}).
+
+We verify that $\phi : M_H \to M$ is finite and unramified: finiteness is standard for Hecke-translated morphisms of Shimura subdata (\cite[Prop.~1.15]{Del71}, \cite[\S2]{UY11}). In the analytic chart with finite adelic representative $a$ in the source and $a g$ in the target, $\phi$ is induced by the closed totally geodesic domain embedding $X_H^+ \hookrightarrow X^+$ (whose differential is injective everywhere). Both effective arithmetic subgroups $\overline{\Gamma}_H$ and $\overline{\Gamma}$ act freely by neatness (as in Proposition~\ref{prop:adjoint}), so the quotient projections are local biholomorphisms and $d\phi$ is injective at every point of $M_H(\C)$. Hence $\Omega^1_{M_H/M} = 0$, i.e., $\phi$ is finite and unramified.
+
+Choose any finite-type separated integral model $\mathcal{M}_H$ of $M_H$ over $\OO_{E_1}[1/N_0']$. By Lemma~\ref{lem:prolongation}, every point $x \in \mathcal{I}(M, \mathcal{M}; P, d) \cap Z(\Qbar) \subseteq \mathcal{I}(M, \mathcal{M}; P, d) \cap \phi(M_H(\Qbar))$ lifts to a point $x' \in \mathcal{I}(M_H, \mathcal{M}_H; P \cup P_1, \delta_\phi d')$ for fixed $P_1, \delta_\phi, d'$. Since $\dim M_H = \dim X_H^+ < \dim X^+$, the outer induction hypothesis applied to $(M_H, \mathcal{M}_H)$ yields
+\[
+\#\bigl(\mathcal{I}(M, \mathcal{M}; P, d) \cap Z(\Qbar)\bigr) \;\le\; \#\mathcal{I}(M_H, \mathcal{M}_H; P \cup P_1, \delta_\phi d') \;\le\; C_H \exp(\varepsilon |P \cup P_1|) \;\le\; C \exp(\varepsilon |P|).
+\]
+
+(2)~Assume now that $Z$ is Hodge-generic in $M$ with $\dim Z \ge 1$. Consider the canonical polarized $\Q$-variation of Hodge structure $\mathbb{V}_{\ad}$ on $M(\C)$ attached to the faithful adjoint representation $\Ad : G \hookrightarrow \GL(\Lie G)$ ($G$ is adjoint, hence centerless). Its restriction to $Z^{\sm}(\C)$ has generic Mumford--Tate group $G$ (since $Z$ is contained in no proper special subvariety, cf.~\cite[pp.~9--10]{UY11}). Let $H_{\mon} := \overline{\rho(\pi_1(Z^{\sm}(\C)))}^{\Zar, \circ} \subseteq G$ be the connected algebraic monodromy group over $\Q$.
+
+By Andr\'e's normality theorem (\cite[Theorem~1, \S5]{And92}, applied to the integral $\Z$-lattice in $\Lie G$ preserved by the arithmetic monodromy group; see also~\cite[pp.~9--10]{UY11}), $H_{\mon}$ is a normal algebraic subgroup of the derived group of the generic Mumford--Tate group of $\mathbb{V}_{\ad}|_{Z^{\sm}}$, which is $G^{\der} = G$. Because $G$ is $\Q$-simple, either $H_{\mon} = G$ or $H_{\mon} = \{1\}$.
+
+If $H_{\mon} = \{1\}$, then $\rho(\pi_1(Z^{\sm}(\C))) \subset \Gamma$ is finite, hence trivial by neatness (torsion-freeness of $\Gamma$). Thus the inclusion $Z^{\sm}(\C) \hookrightarrow \Gamma \backslash X^+$ lifts across the universal cover $X^+ \to \Gamma \backslash X^+$ to a holomorphic map $\tilde{\iota} : Z^{\sm}(\C) \to X^+$. Under the Harish-Chandra realization of $X^+$ as a bounded symmetric domain in $\C^N$, each coordinate of $\tilde{\iota}$ is a bounded holomorphic function on the smooth quasi-projective variety $Z^{\sm}(\C)$. Passing to a smooth projective compactification $\widetilde{Z}$ of $Z^{\sm}$ with simple normal crossings boundary, Riemann's removable singularity theorem extends each coordinate to a global holomorphic function on $\widetilde{Z}$, which is constant by the maximum principle. Hence $\tilde{\iota}$ is constant, contradicting $\dim Z \ge 1$. Therefore $H_{\mon} = G$, so $\rho(\pi_1(Z^{\sm}(\C)))$ is Zariski-dense in $G$.
+
+Finally, let $e : U \to Z^{\sm}$ be any dominant morphism from a smooth connected complex algebraic variety $U$. Closing a closed point of the generic fiber of $e$ inside $U$ and shrinking to a smooth nonempty open yields a smooth connected locally closed subvariety $U' \subseteq U$ such that $e|_{U'} : U' \to Z^{\sm}$ is finite \'etale onto a nonempty Zariski-open subset $Z^\circ \subseteq Z^{\sm}$. Since $Z^{\sm}$ is smooth, $\pi_1(Z^\circ(\C)) \to \pi_1(Z^{\sm}(\C))$ is surjective, and $(e|_{U'})_* \pi_1(U'(\C))$ has finite index in $\pi_1(Z^\circ(\C))$. Hence $e_* \pi_1(U(\C))$ contains a finite-index subgroup of $\pi_1(Z^{\sm}(\C))$, so $\overline{\rho(e_* \pi_1(U(\C)))}^{\Zar}$ has finite index in the connected group $G$ and therefore equals $G$.
+\end{proof}
+
+\begin{remark}\label{rem:zsing}
+Because $Z_{\sing} = Z \setminus Z^{\sm}$ is a proper closed subset of $Z$, the inner induction hypothesis already bounds $\#(\mathcal{I}(M, \mathcal{M}; P, d) \cap Z_{\sing}(\Qbar)) \le C' \exp(\varepsilon |P|)$. In Sections~\ref{sec:stepB}--\ref{sec:stepE} we therefore fix a Hodge-generic irreducible closed subvariety $Z \subseteq M$ of dimension $\ge 1$ with Zariski-dense simple adjoint monodromy on $Z^{\sm}$, and show that assuming~\eqref{eq:subvar} fails on $Z$ yields a contradiction.
+\end{remark}
+
+\section{Step B: A Minimal Family of Subvarieties}\label{sec:stepB}
+
+We work in the remaining case of Section~\ref{sec:stepA}. Thus $M$ is a connected neat quotient of a bounded symmetric domain $\mathcal{D} = X^+$, the ambient adjoint group $G$ is $\Q$-simple, and $Z \subset M$ is positive-dimensional, geometrically integral, and closed, with Zariski-dense monodromy on $Z^{\sm}$ in $G$. We assume the counting bound~\eqref{eq:subvar} for every fixed proper closed subset of $Z$, for every positive rate and every fixed degree bound. Retain the integrality and ramification conditions of Theorem~\ref{thm:shimura} in the ambient $M$, writing $\mathcal{P}_d(P) := \mathcal{I}(M, \mathcal{M}; P, d)$ for the set of admissible points. All geometric parameter spaces below are over $\Qbar$ unless we indicate a complex base change; finitely many choices of algebraic data at any fixed stage descend to a number field without changing the admissibility test.
+
+Fix a smooth projective compactification $\overline{M}$ of $M$ over $E_0$ with reduced simple normal crossings boundary $\partial\overline{M} = \overline{M} \setminus M$ and a projective embedding $\overline{M} \hookrightarrow \PP^{N_M}$ over $E_0$ extending to a projective model $\overline{\mathcal{M}}$ over $\OO_{E_0}[1/N_0]$ with closed boundary $\overline{\partial\overline{M}}$ such that $\mathcal{M}$ agrees with $\overline{\mathcal{M}} \setminus \overline{\partial\overline{M}}$ over $\OO_{E_0}[1/N_1]$ ($N_0 \mid N_1$). In Sections~\ref{sec:stepB}--\ref{sec:stepE}, $Y_b$ denotes a projective integral subvariety of the closure $\overline{Z} \subseteq \overline{M}$ meeting $Z$, represented by its geometric Chow point $b$. We write $h(x) = h_{\overline{M}}(x) \ge 0$ for the absolute logarithmic projective height in the chosen embedding. No height bound on $b$ is assumed.
+
+\begin{lemma}[Minimal family]\label{lem:minimal}
+If~\eqref{eq:subvar} fails on $Z$, there exist fixed degree bounds $d, d_B \ge 1$, a rate $\varepsilon_0 > 0$, an integral closed parameter locus $B_0$ in a single Chow variety, and witnesses
+\begin{equation}\label{eq:witnesses}
+b_m \in B_0(\Qbar), \qquad [\Q(b_m):\Q] \le d_B, \qquad \mathcal{X}_m \subset Y_{b_m} \cap Z \cap \mathcal{P}_d(P_m), \qquad |\mathcal{X}_m|\exp(-\varepsilon_0 |P_m|) \longrightarrow \infty
+\end{equation}
+as $m \to \infty$, where $P_m$ are finite sets of rational primes and $\mathcal{X}_m$ are finite sets of distinct points. The common dimension $r$ of the fibers $Y_{b_m}$ is positive, and one may require:
+\begin{enumerate}
+\item Each fixed proper closed subset of $B_0$ contains $b_m$ for only finitely many indices $m$. Over a smooth dense open $B \subset B_0$ the family has geometrically integral fibers of dimension $r$ and its evaluation dominates $\overline{Z}$.
+\item For each pair of bounds on projective degree and on degree of the field of definition, and every $\eta > 0$, the number of admissible points on any integral subvariety of $\overline{Z}$ meeting $Z$ of dimension less than $r$ within those bounds is $O(\exp(\eta |P|))$, uniformly in that subvariety and $P$ (for any fixed bound on the degree of the points). In particular, one may discard boundedly many such subvarieties per witness, even if they vary with $m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Allow any positive rate and arbitrary fixed degree bounds for the points, Chow coordinates, and projective degrees. The constant family with fiber $\overline{Z}$ starts the construction (taking finite subsets if needed). Minimize first $r$, then $\dim B_0$ among irreducible closed parameter loci admitting~\eqref{eq:witnesses}. Passing to an irreducible component preserves divergence on a subsequence. Dimension $r = 0$ is impossible for an integral fiber since it contains only one geometric point. If a proper closed subset of $B_0$ contained $b_m$ for infinitely many indices $m$, passing to an irreducible component of that subset would contradict minimality of $\dim B_0$. Failure of assertion~(2) would yield a sequence of lower-dimensional integral subvarieties with divergent ratio at rate $\eta > 0$; passing to a subsequence fixes their dimension $< r$ and projective degree, and passing to an irreducible component of the corresponding Chow variety and taking the Zariski closure of their Chow points yields a witness family of fiber dimension $< r$ with bounded field degrees, contradicting minimality of $r$. Taking $\eta < \varepsilon_0$ yields the final assertion of~(2).
+
+The locus of degree-fixed integral cycles of multiplicity one meeting $Z$ is constructible and contains a dense open of $B_0$ by~\eqref{eq:witnesses}. We take the reduced incidence family there, shrinking so it is flat with geometrically integral fibers (equivalently, spreading out the variety of the generic cycle over the function field in characteristic zero; generic flatness and specialization of the Chow form identify its fibers on a dense open). The total space is integral, and distinct base points give distinct image closures. If its image closure in $\overline{M}$ were strictly smaller than $\overline{Z}$, applying~\eqref{eq:subvar} to each of the finitely many irreducible components of that fixed proper closed subset of $Z$ (by the inner induction hypothesis) would contradict~\eqref{eq:witnesses}.
+\end{proof}
+
+\begin{remark}[Uniform fiber-component degree bounds]\label{rem:degree-bounds}
+In any fixed finite-type projective family, the sum of the projective degrees of the geometric components of each fiber is uniformly bounded (e.g., by finitely many affine charts on the base and B\'ezout on projective equations), and each geometric component is defined over an extension of the parameter field of degree bounded by the number of components (the Galois group permutes the components and the stabilizer fixes the Chow point). The same applies to images by proper maps and closures of constructible fibers (stratifying into finitely many locally closed sets).
+\end{remark}
+
+After shrinking $B$, resolve the generic incidence fiber and principalize the inverse image of $\partial\overline{M}$. Spreading out gives a smooth projective family $V \to B$ with geometrically integral fibers and an evaluation morphism $e : V \to \overline{M}$ birational on each fiber onto $Y_b$. The reduced boundary divisor
+\[
+D \;:=\; (e^{-1}\partial\overline{M})_{\red}
+\]
+has relative simple normal crossings over $B$. The fiberwise isomorphism locus of $e : V_b \to Y_b$ contains a dense open on every remaining fiber, and points lost outside it are negligible by Lemma~\ref{lem:minimal}(2). Every subsequent shrinking of $B$ removes only finitely many indices in~\eqref{eq:witnesses}.
+
+\section{Step C: Maximal Variation Forced by Simple Monodromy}\label{sec:stepC}
+
+\begin{proposition}[Maximal variation of log canonical models]\label{prop:maxvar}
+For some rational $1/2 < a < 1$, after shrinking $B$ the pairs $(V_b, a D_b)$ have big log canonical class and their log canonical models form a stable family of maximal variation. In particular, the induced moduli map to the moduli of stable pairs is generically finite onto its image.
+\end{proposition}
+
+\begin{proof}
+The adjoint Hodge structure on $\Lie G$ defines a polarized $\Q$-variation of Hodge structure on the neat quotient $M$ with immersive period map: the adjoint Hodge filtration recovers the point of the compact dual by its parabolic stabilizer, horizontality follows from the adjoint Hodge types $(-1,1), (0,0), (1,-1)$, and the Killing form with the polarizing sign gives the polarization by the Cartan involution property of the Shimura datum. Its pullback to $V_b \setminus D_b$ is immersive at a general point by separability and generic finiteness of evaluation on $V_b$ (with unipotent local monodromy around $D_b$ by neatness of $\Gamma$ and Borel's monodromy theorem). Because Brunebarbe and Cadorel~\cite[Theorem~1.1]{BC20} require only that the period map be immersive at a single point, $K_{V_b} + D_b$ is big on the geometric generic fiber (embedding its field of definition into $\C$ and using base change of global sections). Openness of the big cone yields a fixed rational $a \in (1/2, 1)$ such that $K_{V_b} + a D_b$ remains big on the geometric generic fiber; since $D_b$ is reduced SNC and $0 < a < 1$, $(V_b, a D_b)$ is Kawamata log terminal (klt).
+
+By~\cite[Theorem~1.2(2), Definitions~3.6.1 and~3.6.6, Lemma~3.6.5(4)]{BCHM10}, the log canonical model of the generic fiber is a birational contraction with ample log canonical divisor; in particular, its inverse contracts no divisors. Write $(W_B, A_B)$ for this model spread out over an open of $B$, where $A_B$ is the pushforward of $a D$. Spreading the generic model, its common log resolution, and the nonnegative exceptional difference of Section~\ref{sec:stepD} shows that geometric normality, klt discrepancies, ampleness, and the contraction property persist after shrinking $B$ (with the images of exceptional components keeping constant fiberwise codimension; cf.~\cite[proof of Proposition~8.7, Step~3]{KP17}). Thus $(W_B, A_B) \to B$ is a stable family with klt fibers. If $\dim B = 0$, maximal variation holds automatically.
+
+Assume now that $\dim B > 0$. First, the image of $\pi_1(V_b \setminus D_b)$ in $G$ is Zariski-dense for every $b$ over the complex open $B(\C)$. Indeed, $\pi_1(V \setminus D)$ has Zariski-dense image in $G$ since its restriction to $e^{-1}(Z^{\sm})$ already has dense image by Proposition~\ref{prop:monodromy}(2) and dominance. On complex points, the smooth proper family with relative SNC boundary $(V, D) \to B$ is locally topologically trivial as a family of pairs (lifting local real coordinate vector fields on $B(\C)$ to smooth vector fields tangent to every boundary stratum in product charts, patching via a partition of unity, and integrating by properness). The homotopy exact sequence of the complement fibration $V_b \setminus D_b \hookrightarrow V \setminus D \to B$ therefore makes the image of $\pi_1(V_b \setminus D_b)$ normal in the image of $\pi_1(V \setminus D)$. Its Zariski closure is a normal $\Q$-subgroup of the $\Q$-simple group $G$ (as monodromy matrices lie in $\Gamma \subset G(\Q)$). A finite image would give a lift to the bounded symmetric domain $\mathcal{D}$ on a finite \'etale cover of $V_b \setminus D_b$; every bounded holomorphic function on a connected smooth complex quasi-projective variety is constant by Riemann extension on a smooth projective compactification, contradicting nonconstant evaluation on the positive-dimensional fiber $V_b$. By $\Q$-simplicity of $G$, the monodromy of $V_b \setminus D_b$ is Zariski-dense in $G$.
+
+Suppose for contradiction that the variation were strictly smaller than $\dim B$. Then a positive-dimensional moduli fiber would contain an irreducible curve. Passing to its smooth locus and taking a finite cover and further shrinking yields a smooth connected curve $C$ mapping nonconstantly to $B$ on which the pulled-back stable family is a product $(W_*, A_*) \times C$: all geometric fibers are isomorphic, the scheme of isomorphisms with a fixed pair has finite nonempty general fiber by finiteness of stable automorphisms, and taking a closed point over the function field followed by normalization and shrinking trivializes the family (see~\cite[Propositions~5.5, 5.8 and Definition~5.16]{KP17}).
+
+Set $U := W_*^{\sm} \setminus \Supp A_*$. The common resolution and the contraction property hold on the generic fiber over $C$ as well, since we spread them on every fiber of the chosen open in $B$. Evaluation induces a rational map
+\[
+U \times C \;\dashrightarrow\; \overline{M}.
+\]
+It is regular in codimension one by properness of $\overline{M}$. At the generic point of \emph{every} prime divisor of $U \times C$ dominating $C$ (including divisors moving with the parameter), its value lies in $M$: the inverse birational contraction on the generic fiber identifies this divisorial valuation with a prime divisor on the smooth model $V_C$, and that divisor cannot lie in $D_C$ because its pushforward would have positive coefficient $a$ in $A_* \times C$. Removing finitely many vertical divisorial components mapping into $\partial\overline{M}$ by shrinking $C$, the inverse image of the Cartier divisor $\partial\overline{M}$ on the regular locus of $U \times C \dashrightarrow \overline{M}$ contains no divisorial component and is therefore empty. Thus evaluation restricts to a morphism
+\[
+(U \times C) \setminus \Sigma \;\longrightarrow\; M, \qquad \codim_{U \times C} \Sigma \;\ge\; 2.
+\]
+Because $U \times C$ is smooth and $\Sigma$ has real codimension at least $4$, loops and homotopies of loops move off $\Sigma$ by transversality to a stratification, giving
+\[
+\pi_1\bigl((U \times C) \setminus \Sigma\bigr) \;\xrightarrow{\;\sim\;}\; \pi_1(U) \times \pi_1(C).
+\]
+The $\pi_1(U)$-factor has Zariski-dense monodromy in $G$: on a general slice $U \times \{c\}$, passing to a dense Zariski open common to $U$ and $V_c \setminus D_c$ surjects on fundamental groups of smooth connected varieties, preserving Zariski density. Because $\pi_1(C)$ commutes with $\pi_1(U)$ in $\pi_1((U \times C) \setminus \Sigma)$, the monodromy image of $\pi_1(C)$ centralizes a Zariski-dense subgroup of the centerless adjoint group $G$ and is therefore trivial.
+
+Since $\codim_{U \times C} \Sigma \ge 2$ implies $\dim \Sigma < \dim U$, the fiber $\{u\} \times C$ is completely disjoint from $\Sigma$ for a general $u \in U$; hence the holomorphic restriction to the punctured curve $\{u\} \times C \to M$ lifts to the bounded symmetric domain $\mathcal{D}$. Its bounded coordinate functions extend holomorphically across all punctures to the compactified curve $\overline{C}$, hence are constant. Thus the rational maps on general $U$-slices agree on a dense open of $U$ and have the same image closure in $\overline{M}$, contradicting that the nonconstant image of $C$ in $B$ parametrizes distinct Chow points $Y_b$.
+\end{proof}
+
+\section{Step D: Fiber Powers, Unmarked-Interior Discrepancies, and the Uniform Power Height Inequality}\label{sec:stepD}
+
+\begin{proposition}[Uniform linear-in-$n$ power height inequality]\label{prop:power-height}
+There exist a fixed number field $E_* \supseteq E_0$, a smooth projective integral variety $B'$ defined over $E_*$ with a fixed projective embedding $B' \hookrightarrow \PP^{N_B}$ over $E_*$ (and projective model $\mathcal{B}'$ over $\OO_{E_*}[1/N_*]$) and a generically finite dominant $E_*$-morphism $\beta : B' \to B_0$ that is finite and surjective over a dense open $B \subseteq B_0$ as above (shrinking $B$ once in constructing these data), with $B^\circ := \beta^{-1}(B) \subseteq B'$ and $B' \setminus B^\circ$ defined over $E_*$ independently of $n$, degree bound $d_{B'} := [E_* : \Q]\,(\deg \beta)\, d_B$, projective heights $h_{\overline{M}}(x) \ge 0$ on $\overline{M}$ and $h_{B'}(b') \ge 0$ on $B'$, and a rational constant $c' > 0$ independent of $n$ such that for every sufficiently large integer $n \ge n_0$ the following holds.
+
+There exist a fixed number field $E_n \supseteq E_*$, a smooth projective model $T$ of the $n$-fold fiber-power family $\mathcal{Y}^n_{B^\circ}$ over $B'$ equipped with a reduced simple normal crossings divisor $\Delta_T$ supported \emph{exactly} on the inverse images of $B' \setminus B^\circ$ and of the $n$ ambient boundaries $\partial\overline{M}$ (with a spread-out proper integral model $(\mathcal{T}, \mathcal{D}_T)$ over $\OO_{E_n}[1/N_n]$ on which the projections $\pi : T \to B'$ and $e_i : T \to \overline{M}$ extend to regular morphisms), a fixed proper closed subset $B_n \subsetneq B^\circ$, and a fixed relatively proper closed subset $Z_n \subsetneq \mathcal{Y}^n_{B^\circ \setminus B_n}$ whose Zariski closure $\overline{Z}_n \subset \overline{\mathcal{Y}}^n_{B^\circ \setminus B_n}$ has proper fiber $\overline{Z}_{n, b'} \subsetneq Y_{b'}^n$ for every $b' \in B^\circ \setminus B_n$ (together with a fixed relatively proper bad fiber locus $E_{\bad, b} \subsetneq Y_b$ independent of $n$) such that for every $b' \in (B^\circ \setminus B_n)(\Qbar)$ above $b = \beta(b')$ and every $n$-tuple $\mathbf{x} = (x_1, \dots, x_n) \in ((Y_b \cap M \setminus E_{\bad, b})^n \setminus Z_{n, b'})(\Qbar)$ of prescribed bounded degrees ($[E_*(b'):\Q] \le d_{B'}$, $[E_0(x_i):\Q] \le d$), there is a unique lift $t \in T(\Qbar)$ satisfying
+\begin{equation}\label{eq:power-height}
+c' \sum_{i=1}^n \bigl(1 + h_{\overline{M}}(x_i) + h_{B'}(b')\bigr) \;\le\; d(F) + N^{(1)}_{S_n, F}(\Delta_T, t) + O_n(1),
+\end{equation}
+where $F = E_n(b', x_1, \dots, x_n)$, $S_n$ is a fixed finite set of rational primes (interpreted upstairs in Theorem~\ref{thm:oai-v} as the set of all places of $E_n$ above $S_n$ together with the archimedean places), and every finite place $w$ of $F$ not above $S_n$ contributing to $N^{(1)}_{S_n, F}(\Delta_T, t)$ satisfies either $b' \bmod w \in \overline{B' \setminus B^\circ}$ or $x_i \bmod w \in \overline{\partial\overline{M}}$ for some $1 \le i \le n$. The field $E_*$, variety $B'$, projective embedding, and marked base complement $B' \setminus B^\circ$ are fixed before choosing $n$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Stable reduction and bigness.} By Kov\'acs and Patakfalvi~\cite[Corollary~5.18]{KP17} (Corollary~6.18 in the revised text), extend the stable family $(W_B, A_B) \to B$ of Proposition~\ref{prop:maxvar} over a proper generically finite cover of a compactification of $B$. Taking a smooth projective modification of that cover via Chow's lemma and resolution of singularities and pulling back the stable family yields a stable family of pairs in the sense of~\cite[Definition~2.11]{KP17}:
+\[
+f : (W, A) \longrightarrow B', \qquad L \;:=\; K_{W/B'} + A.
+\]
+All nonzero boundary coefficients on the general fiber equal $a \in (1/2, 1)$, the coefficient set may be taken closed under sums at most one, and the general fiber is geometrically integral and klt. Because variation remains maximal under generically finite base change, Kov\'acs and Patakfalvi~\cite[Corollary~7.3]{KP17} (Corollary~8.3 in the revised text) prove that $L$ is a \emph{big $\Q$-Cartier divisor} on $W$. (When $\dim B_0 = 0$, we take $B' = B^\circ$ to be a point, and bigness of $L$ is simply ampleness of $K_W + A$ on the log canonical model.) All data here descend to a fixed number field $E_* \supseteq E_0$ (fixed before choosing $n$), and bigness and maximal variation are invariant under extension of algebraically closed fields.
+
+\emph{Step 2. Log canonicity and canonical bundle of fiber powers.} Put $W_n := W^n_{B'}$ with projections $q_i : W_n \to W$ and $f_n : W_n \to B'$, and let $A_n := \sum_{i=1}^n q_i^* A$ (interpreting $q_i^* A$ as flat pullback of Weil cycles, equivalently closure from the smooth relative locus). By Ascher and Turchet~\cite[Lemma~3.4 and Proposition~4.4]{AT16}, $W_n$ is normal and integral, $(W_n, A_n)$ is log canonical (lc), and (with compatible canonical divisors)
+\begin{equation}\label{eq:fiber-power-K}
+K_{W_n} + A_n \;=\; \sum_{i=1}^n q_i^* L + f_n^* K_{B'}.
+\end{equation}
+We verify directly that this holds with the rational boundary $A$: the geometric generic fiber is integral as a power of an integral variety over an algebraically closed field, and flatness of $f_n$ rules out embedded structure or additional components over proper base loci. Each geometric fiber is a product of semi-log-canonical (slc) pairs, hence slc (Serre's $S_2$ holds by flatness of projections and the depth formula over a field; in codimension one at most one factor is singular with at worst an ordinary double crossing; normalization commutes with products with additive conductor, normalized pairs with conductor are lc via products of log resolutions, and the log canonical divisor is $\Q$-Cartier via exterior products in codimension one extended by $S_2$). The total space $W_n$ is $S_2$ by flatness over smooth $B'$ and regular in codimension one by normality of the generic fiber and generic smoothness of reduced geometric fiber components over base divisors, hence normal. On the smooth relative locus (which contains all codimension-one points), the relative determinant formula gives~\eqref{eq:fiber-power-K} as an equality of Weil divisors, making $K_{W_n} + A_n$ $\Q$-Cartier. Since $A_n$ avoids generic points of codimension-one fiber singularities, Koll\'ar's inversion-of-adjunction theorem~\cite[Theorem~4.62, (2)~$\Rightarrow$~(4)]{Kol23} over smooth local bases yields that $(W_n, A_n)$ is slc even with pullbacks of local base coordinate hyperplanes added; dropping those hyperplanes and using normality proves that $(W_n, A_n)$ is lc.
+
+\emph{Step 3. Comparison on the smooth model with zero interior markings.} Shrinking $B$ once so that $\beta : B^\circ \to B$ is finite \'etale, $(W_{B^\circ}, A_{B^\circ})$ agrees with the base-changed log canonical model, and the generic common resolution spreads out, we obtain a smooth projective common resolution over $B^\circ$:
+\[
+V_{B^\circ} \;\xleftarrow{\;p\;}\; R^\circ \;\xrightarrow{\;q\;}\; W_{B^\circ}, \qquad D_R \;:=\; (p^{-1} D)_{\red},
+\]
+with $D_R$ relative simple normal crossings over $B^\circ$, fiberwise birational maps, and compatible canonical divisors satisfying
+\begin{equation}\label{eq:unmarked}
+K_{R^\circ / B^\circ} + D_R \;\ge\; p^*(K_{V_{B^\circ} / B^\circ} + D) \;\ge\; p^*(K_{V_{B^\circ} / B^\circ} + a D) \;\ge\; q^*(K_{W_{B^\circ} / B^\circ} + A).
+\end{equation}
+Here the first inequality comes from the determinant of the morphism on relative logarithmic differentials (at any interior $p$-exceptional divisor, this is the ordinary regular Jacobian with discrepancy $\ge 1 > 0$, introducing \emph{no interior marking}); the second uses effectiveness of $D$ and $a < 1$; the third is precisely the non-positivity lemma for the log canonical contraction~\cite[\S3.6]{BCHM10} with effective $q$-exceptional difference, which spreads from the generic fiber after deleting the images of any vertical error components (shrinking downstairs since $\beta$ is generically finite and proper). Taking an affine principal chart downstairs away from all removed sets and pulling back its complement ensures that $B' \setminus B^\circ$ is the support of an effective divisor over $E_*$ (enlarging $E_*$ once if needed, still fixed before choosing $n$).
+
+Take a projective compactification of $R^\circ$ over $B'$, close the graph of its maps to $W$ and $\overline{M}$ inside the product with that compactification, and resolve away from $R^\circ$ to obtain a smooth projective $R$ with morphisms $q : R \to W$, $e_R : R \to \overline{M}$, and $p_R : R \to B'$. On the closure of $(R^\circ)^n_{B^\circ}$ in $R^n_{B'}$, take a projective resolution $T$ principalizing the inverse images of $B' \setminus B^\circ$ and of the $n$ ambient boundaries $\partial\overline{M}$ into a reduced SNC divisor $\Delta_T$, leaving the smooth SNC locus $(R^\circ)^n_{B^\circ}$ untouched over $B^\circ$. Write $\rho_i : T \to R$, $\pi : T \to B'$, $e_i := e_R \circ \rho_i : T \to \overline{M}$, and $\rho : T \to W_n$ (birational). We claim:
+\begin{equation}\label{eq:global-disc}
+K_T + \Delta_T \;\ge\; \rho^*(K_{W_n} + A_n).
+\end{equation}
+Indeed, over $B^\circ$ the smooth fiber power $(R^\circ)^n_{B^\circ}$ satisfies~\eqref{eq:global-disc} directly by summing~\eqref{eq:unmarked} across all $n$ factors and adding $\pi^* K_{B'}$ once via~\eqref{eq:fiber-power-K}. Every prime divisor $E \subset T$ lying over the bad base $B' \setminus B^\circ$ occurs in $\Delta_T$ with coefficient $1$, while its coefficient in $K_T - \rho^*(K_{W_n} + A_n)$ is at least $-1$ by log canonicity of $(W_n, A_n)$ (whether $E$ is $\rho$-exceptional or non-exceptional), so its coefficient in $K_T + \Delta_T - \rho^*(K_{W_n} + A_n)$ is $\ge 0$. This proves~\eqref{eq:global-disc} globally on $T$. Because $\Delta_T = (\pi^{-1}(B' \setminus B^\circ) \cup \bigcup_{i=1}^n e_i^{-1}(\partial\overline{M}))_{\red}$ set-theoretically on the generic fiber $T_{E_n}$, choose a sufficiently divisible integer $N_n \ge 1$ (including all primes dividing $N_n$ in $S_n$) and spread out the proper variety $T$, the closed subscheme $\Delta_T$, \emph{together with} the morphisms $\pi : T \to B'$ and $e_i : T \to \overline{M}$ to a proper integral model $\mathcal{T}$ over $\OO_{E_n}[1/N_n]$, a closed subscheme $\mathcal{D}_T \subset \mathcal{T}$ of generic support $\Delta_T$, and regular morphisms $\tilde{\pi} : \mathcal{T} \to \mathcal{B}'$ and $\tilde{e}_i : \mathcal{T} \to \overline{\mathcal{M}}$ over $\OO_{E_n}[1/N_n]$ satisfying $|\mathcal{D}_T| = |\tilde{\pi}^{-1}(\overline{B' \setminus B^\circ}) \cup \bigcup_{i=1}^n \tilde{e}_i^{-1}(\overline{\partial\overline{M}})|$ on every fiber over $\OO_{E_n}[1/N_n]$ (by spreading out the Nullstellensatz radical inclusion between ideal sheaves). By separatedness of $\mathcal{B}'$ and $\overline{\mathcal{M}}$, the unique $\OO_{F, w}$-extension $\tilde{t}$ of $t$ satisfies $\tilde{\pi} \circ \tilde{t} = \tilde{b}'$ and $\tilde{e}_i \circ \tilde{t} = \tilde{x}_i$, so for every finite place $w$ not above $S_n$, contact $t \bmod w \in \mathcal{D}_T$ guarantees $b' \bmod w \in \overline{B' \setminus B^\circ}$ or $x_i \bmod w \in \overline{\partial\overline{M}}$ for some $i$.
+
+\emph{Step 4. A constant independent of $n$ and application of Theorem~\ref{thm:oai-v}.} Let $H, H_B$ be the ample height divisors on $\overline{M}, B'$, and set
+\[
+H_n \;:=\; \sum_{i=1}^n e_i^* H + n\,\pi^* H_B.
+\]
+Since $(e_1, \dots, e_n, \pi) : T \to \overline{M}^n \times B'$ is generically finite onto its image, $H_n$ is big and nef. Because $q^* L$ is big on the single fixed variety $R$, there exist a rational $u > 0$ (independent of $n$) and an effective $\Q$-divisor $J$ on $R$ such that
+\[
+q^* L \;\sim_{\Q}\; 2u(e_R^* H + p_R^* H_B) + J.
+\]
+Every $\rho_i : T \to R$ is dominant, so $\rho_i^* J$ is effective. Pulling back, summing over $i = 1, \dots, n$, and combining with~\eqref{eq:fiber-power-K} and~\eqref{eq:global-disc} yields
+\begin{equation}\label{eq:big-line}
+K_T + \Delta_T - u H_n \;\sim_{\Q}\; \frac{u}{2} H_n + \frac{u}{2} \sum_{i=1}^n e_i^* H + \pi^*\!\left(K_{B'} + \frac{n u}{2} H_B\right) + J_n
+\end{equation}
+for an effective $\Q$-divisor $J_n$ on $T$. For all sufficiently large $n \ge n_0$, the divisor $K_{B'} + \frac{n u}{2} H_B$ is ample on $B'$ (or trivial when $B'$ is a point), so its pullback is nef; as $\frac{u}{2} H_n$ is big and $\frac{u}{2}\sum e_i^* H$ is nef, $K_T + \Delta_T - u H_n$ is \emph{big} on $T$.
+
+Choose an integer $m \ge 1$ clearing denominators of $u$ so that $A_T := m(K_T + \Delta_T - u H_n)$ is a big line bundle on $T$, and apply Theorem~\ref{thm:oai-v}~\eqref{eq:vojta} to $(T, \Delta_T, A_T)$ over a fixed number field $E_n \supseteq E_*$ containing all $n$-fold data (and the rational inverse on the isomorphism open), with tolerance $\eta = 1/m$ and degree bound $[F : E_n] \le d_{B'} d^n$. Since $\frac{1}{m} h_{A_T}(t) = h_{K_T + \Delta_T}(t) - u h_{H_n}(t) + O_n(1)$, the term $h_{K_T + \Delta_T}(t)$ cancels identically from both sides of~\eqref{eq:vojta}, leaving
+\[
+u\, h_{H_n}(t) \;\le\; d(F) + N^{(1)}_{S_n, F}(\Delta_T, t) + O_n(1)
+\]
+outside a fixed proper closed subset of $T$. Substituting $h_{H_n}(t) = \sum_{i=1}^n h_{\overline{M}}(x_i) + n h_{B'}(b') + O_n(1)$ and absorbing $n u$ into $O_n(1)$ gives~\eqref{eq:power-height} with $c' := u > 0$ independent of $n$. On the isomorphism open, $E_n(t) = E_n(b', x_1, \dots, x_n) = F$ has bounded degree for fixed $n$.
+
+Finally, the proper image of $T$ in $B' \times \overline{M}^n$ is integral, birational to $T$, and has fiber $Y_b^n$ over $b' \in B^\circ$. Taking $E_{\bad, b} \subsetneq Y_b$ to be the complement of the fixed fiberwise isomorphism open of Section~\ref{sec:stepB}, the union of the image of the proper closed exceptional locus from Theorem~\ref{thm:oai-v} and the complement of the isomorphism open of $T$ onto its image is a proper closed subset $Z_n$ whose Zariski closure $\overline{Z}_n \subset \overline{\mathcal{Y}}^n_{B^\circ}$ is proper on the generic fiber; by the fiber dimension theorem (upper semicontinuity of fiber dimension on the closed subscheme $\overline{Z}_n$), enlarging the proper closed subset $B_n \subsetneq B^\circ$ once ensures that $\overline{Z}_{n, b'} \subsetneq Y_{b'}^n$ (and hence $Z_{n, b'} \subsetneq Y_{b'}^n$) is proper for every $b' \in B^\circ \setminus B_n$ (hence over a dense open downstairs by finiteness of $B^\circ \to B$). This restriction on parameters adds no boundary component to $\Delta_T$.
+\end{proof}
+
+\section{Step E: Support Compression, Compositum Arithmetic, and Longest-Proper-Slice Descent}\label{sec:stepE}
+
+We now complete the proof of Theorem~\ref{thm:shimura} by combining Proposition~\ref{prop:power-height} with a self-contained finite-pool support-compression lemma, tame-and-wild compositum root-discriminant and truncated-contact upper bounds whose leading coefficient is independent of $n$, and a universal longest-proper-slice descent contradicting Lemma~\ref{lem:minimal}.
+
+\subsection{Self-Contained Support Compression}\label{sec:compression}
+
+\begin{lemma}[Support compression by finite-pool pruning]\label{lem:compression}
+Let $P$ be a finite set of indices equipped with nonnegative weights $\{w_p\}_{p \in P}$, and write $w(A) := \sum_{p \in A} w_p$ for $A \subseteq P$. Let $\mathcal{P}$ be a finite nonempty set of $N \ge 1$ elements, each equipped with a positive real number $H(x) > 0$ and a subset $B(x) \subseteq P$ satisfying
+\[
+w(B(x)) \;\le\; C_0\, H(x) \qquad \text{for all } x \in \mathcal{P}
+\]
+for a constant $C_0 > 0$. Then for every real number $0 < \delta < 1/2$, there exists a nonempty subset $\mathcal{P}_* \subseteq \mathcal{P}$ such that
+\begin{equation}\label{eq:compression}
+\#\mathcal{P}_* \;\ge\; \frac{\delta}{2}(1 - \delta)^{|P|}\, N \qquad \text{and} \qquad w\!\left(\bigcup_{x \in \mathcal{P}_*} B(x)\right) \;\le\; \frac{2 C_0}{\delta}\, \min_{x \in \mathcal{P}_*} H(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Construct a decreasing sequence of nonempty subsets $\mathcal{P} = \mathcal{P}^{(0)} \supsetneq \mathcal{P}^{(1)} \supsetneq \cdots \supsetneq \mathcal{P}^{(t)}$ as follows. At step $j$, set $U_j := \bigcup_{x \in \mathcal{P}^{(j)}} B(x) \subseteq P$. If some $p \in U_j$ satisfies $\#\{x \in \mathcal{P}^{(j)} : p \in B(x)\} < \delta\,\#\mathcal{P}^{(j)}$, set $\mathcal{P}^{(j+1)} := \{x \in \mathcal{P}^{(j)} : p \notin B(x)\}$. Because $p \in U_j$ and $\delta < 1/2$, at least one element is removed and $\#\mathcal{P}^{(j+1)} > (1 - \delta)\,\#\mathcal{P}^{(j)} > 0$. Moreover $p \notin U_{j+1} \subsetneq U_j$, so $|U_j|$ strictly decreases and the process stops in $t \le |P|$ steps with a nonempty subset $\mathcal{P}_1 := \mathcal{P}^{(t)}$ of cardinality $N_1 := \#\mathcal{P}_1 \ge (1 - \delta)^t N \ge (1 - \delta)^{|P|} N$ such that every $p \in U := \bigcup_{x \in \mathcal{P}_1} B(x)$ belongs to $B(x)$ for at least $\delta N_1$ elements $x \in \mathcal{P}_1$.
+
+Order $\mathcal{P}_1 = \{x^{(1)}, \dots, x^{(N_1)}\}$ so that $H(x^{(1)}) \le \cdots \le H(x^{(N_1)})$, and put
+\[
+k \;:=\; N_1 - \bigl\lfloor (\delta/2) N_1 \bigr\rfloor, \qquad \mathcal{P}_* \;:=\; \{x^{(k)}, x^{(k+1)}, \dots, x^{(N_1)}\}.
+\]
+Since $0 < \delta < 1/2$, we have $1 \le k \le N_1$ and $\#\mathcal{P}_* = \lfloor (\delta/2) N_1 \rfloor + 1 > \frac{\delta}{2} N_1 \ge \frac{\delta}{2}(1 - \delta)^{|P|} N$. Because $N_1 - k \le (\delta/2) N_1$, every $p \in U$ occurs in $B(x^{(j)})$ for at least $(\delta/2) N_1$ indices $j \in \{1, \dots, k\}$. Double-counting weighted incidences over $j \in \{1, \dots, k\}$ gives
+\[
+\frac{\delta N_1}{2}\, w(U) \;\le\; \sum_{j=1}^k w(B(x^{(j)})) \;\le\; \sum_{j=1}^k C_0\, H(x^{(j)}) \;\le\; N_1\, C_0\, \min_{x \in \mathcal{P}_*} H(x).
+\]
+Dividing by $\delta N_1 / 2 > 0$ and noting $\bigcup_{x \in \mathcal{P}_*} B(x) \subseteq U$ yields~\eqref{eq:compression}.
+\end{proof}
+
+\subsection{Coordinate-Field Discriminant and Boundary-Contact Support Bounds}\label{sec:support}
+
+\begin{lemma}[Coordinate-field discriminant and support-weight bounds]\label{lem:support}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Coordinate-field discriminant.)} For every $x \in \PP^N(\Qbar)$ with $m := [\Q(x) : \Q] \le D$,
+\begin{equation}\label{eq:coord-disc}
+\begin{aligned}
+d(\Q(x)) &\;\le\; \log m + 2(m - 1)\, h_{\PP^N}(x), \\
+\sum_{\substack{p \text{ prime} \\ p \text{ ramifies in } \Q(x)/\Q}} \log p &\;\le\; D\bigl(\log D + 2(D - 1)\, h_{\PP^N}(x)\bigr).
+\end{aligned}
+\end{equation}
+\item \emph{(Point-support cost on $\overline{M}$ independent of $n$ and $P$.)} There exist a fixed finite set of rational primes $S_{\eqs}$ and a constant $C_0 > 0$ depending only on $(M, \overline{M}, \partial\overline{M}, E_0, d)$ and the fixed embedding $\overline{M} \hookrightarrow \PP^{N_M}$ (independent of $n$ and $P$) such that for every $x \in M(\Qbar)$ with $[E_0(x) : \Q] \le d$, the finite set
+\[
+\supp(x) \;:=\; \bigl\{p \notin S_{\eqs} : p \text{ ramifies in } E_0(x)/\Q \;\text{ or }\; \exists\, v \mid p \text{ of } E_0(x) \text{ with } x \bmod v \in \overline{\partial\overline{M}}\bigr\}
+\]
+satisfies
+\begin{equation}\label{eq:pt-supp}
+\sum_{p \in \supp(x)} \log p \;\le\; C_0\bigl(1 + h_{\overline{M}}(x)\bigr).
+\end{equation}
+Moreover, after enlarging $S_{\eqs}$ to contain $P_0$ and all primes dividing $N_1$, every $x \in \mathcal{P}_d(P)$ satisfies $\supp(x) \subseteq P$.
+\item \emph{(Base-parameter support cost on $B'$ independent of $n$ and $P$.)} Let $E_* \supseteq E_0$ be the fixed number field from Proposition~\ref{prop:power-height} defining $(B', B^\circ, \beta)$ and its embedding $B' \hookrightarrow \PP^{N_B}$, and put $d_{B'} := [E_* : \Q]\,(\deg \beta)\, d_B$. There exist a fixed finite set of rational primes $S_B$ (containing all primes ramifying in $E_*/\Q$) and a constant $C_B > 0$ depending only on $(B', B^\circ, E_*, d_{B'})$ and the fixed embedding $B' \hookrightarrow \PP^{N_B}$ (independent of $n$ and $P$) such that for every $b' \in B^\circ(\Qbar)$ with $[E_*(b') : \Q] \le d_{B'}$,
+\[
+\supp(b') \;:=\; \bigl\{p \notin S_B : p \text{ ramifies in } E_*(b')/\Q \;\text{ or }\; \exists\, v \mid p \text{ of } E_*(b') \text{ with } b' \bmod v \in \overline{B' \setminus B^\circ}\bigr\}
+\]
+satisfies
+\begin{equation}\label{eq:base-supp}
+\sum_{p \in \supp(b')} \log p \;\le\; C_B\bigl(1 + h_{B'}(b')\bigr).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~Scale a nonzero homogeneous coordinate of $x$ to $1$, writing $x = (x_0 : \dots : x_N)$ with $x_j \in K := \Q(x)$ and some $x_{j_0} = 1$. Let $I = \{a \in \OO_K : a x_j \in \OO_K\ \forall j\} \subseteq \OO_K$ be the denominator ideal, and put $M_\sigma := \max_j |\sigma(x_j)| \ge 1$ for each $\sigma : K \hookrightarrow \C$, so $m h_{\PP^N}(x) = \log N_{K/\Q}(I) + \sum_\sigma \log M_\sigma$. The $\Q$-spans $V_t$ of monomials of degree $\le t$ in $x_0, \dots, x_N$ stabilize once $V_t = V_{t+1}$, so $V_{m-1} = K$. Choosing a $\Q$-basis $\omega_1, \dots, \omega_m$ of monomials of degree $\le m - 1$, their $\Z$-span $\Lambda \subseteq I^{-(m-1)}$ is a full sublattice of the fractional ideal $I^{-(m-1)}$, so its absolute discriminant satisfies
+\[
+|\Disc(\Lambda)| \;=\; \bigl[I^{-(m-1)} : \Lambda\bigr]^2\, |\Disc(K)|\, N_{K/\Q}(I)^{-2(m-1)} \;\ge\; |\Disc(K)|\, N_{K/\Q}(I)^{-2(m-1)}.
+\]
+In the embedding matrix $(\sigma(\omega_i))_{\sigma, i}$, row $\sigma$ has Euclidean norm at most $\sqrt{m}\, M_\sigma^{m-1}$, so Hadamard's inequality squared gives $|\Disc(\Lambda)| \le m^m \prod_\sigma M_\sigma^{2(m-1)}$. Comparing bounds and taking logs gives the first inequality in~\eqref{eq:coord-disc}, and $\sum_{p \text{ ram}} \log p \le \log |\Disc(K)| = m d(K)$ gives the second.
+
+(2)~Include in $S_{\eqs}$ all primes in $P_0$, all primes dividing $N_1$, and all finitely many primes at which a fixed finite system of homogeneous integral forms $G_1, \dots, G_s \in \OO_{E_0}[X_0, \dots, X_{N_M}]$ of common degree $e \ge 1$ fails to cut out $\overline{\partial\overline{M}} \subset \overline{\mathcal{M}} \subset \PP^{N_M}_{\OO_{E_0}}$. Any $p \notin S_{\eqs}$ ramifying in $L_x := E_0(x)$ must ramify in $\Q(x)$, controlled by~(1). For boundary contacts, since $x \in M(\Qbar)$, some $G_j(x) \neq 0$. Choose \emph{any single global homogeneous representative} $X = (x_0, \dots, x_{N_M}) \in L_x^{N_M + 1} \setminus \{0\}$ of $x$, and let $A_j := \sum_\alpha \max_{\sigma : E_0 \hookrightarrow \C} |\sigma(c_{j,\alpha})| \ge 1$ be the archimedean $\ell^1$-norm of the coefficients of $G_j$. At every finite place $v$ of $L_x$, because $G_j$ has integral coefficients, we have
+\[
+v\bigl(G_j(X)\bigr) - e \min_{0 \le i \le N_M} v(x_i) \;\ge\; 0,
+\]
+and at every finite place $v$ over $p \notin S_{\eqs}$ where $x \bmod v \in \overline{\partial\overline{M}}$, scaling $X$ locally by a uniformizer power shows $v(G_j(X)) - e \min_i v(x_i) \ge 1$. At every archimedean place $\sigma : L_x \hookrightarrow \C$, $|\sigma(G_j(X))| = |G_j^\sigma(\sigma(X))| \le A_j \max_i |\sigma(x_i)|^e$. Applying the product formula to $G_j(X) \in L_x^\times$ (noting $\sum_v (e \min_i v(x_i)) \log\#\kappa(v) - \sum_\sigma e \log \max_i |\sigma(x_i)| = -e [L_x : \Q] h_{\overline{M}}(x)$) yields
+\begin{align*}
+\sum_{\substack{v \nmid S_{\eqs} \\ x \bmod v \in \overline{\partial\overline{M}}}} \log \#\kappa(v)
+&\;\le\; \sum_{v \nmid \infty} \bigl(v(G_j(X)) - e \min_i v(x_i)\bigr)\log\#\kappa(v) \\
+&\;\le\; [L_x : \Q]\bigl(e\, h_{\overline{M}}(x) + \log A_j\bigr)
+\;\le\; d\bigl(e\, h_{\overline{M}}(x) + \max_{1 \le i \le s} \log A_i\bigr).
+\end{align*}
+Since $\log p \le \log \#\kappa(v)$ for $v \mid p$, adding the ramification bound gives~\eqref{eq:pt-supp}. Because $\mathcal{M}$ and $\overline{\mathcal{M}} \setminus \overline{\partial\overline{M}}$ coincide outside primes dividing $N_1$, every $x \in \mathcal{P}_d(P)$ satisfies $\supp(x) \subseteq P$.
+
+(3)~Identical to~(2), applied over $E_*$ to $B' \hookrightarrow \PP^{N_B}$ and its fixed boundary $B' \setminus B^\circ$.
+\end{proof}
+
+\subsection{Compositum Root-Discriminant and Truncated-Contact Upper Bounds}\label{sec:compositum}
+
+\begin{lemma}[Compositum discriminant and truncated-contact bounds]\label{lem:compositum}
+Fix $n \ge n_0$, $b' \in (B^\circ \setminus B_n)(\Qbar)$ with $[E_*(b') : \Q] \le d_{B'}$, and $x_1, \dots, x_n \in M(\Qbar)$ with $[E_0(x_i) : \Q] \le d$. Put $F := E_n(b', x_1, \dots, x_n)$ (where $E_n \supseteq E_* \supseteq E_0$), $D_n := [E_n : \Q]\, d_{B'}\, d^n$, and
+\[
+U \;:=\; \supp(b') \cup \bigcup_{i=1}^n \supp(x_i).
+\]
+Then $[F : \Q] \le D_n$, and after enlarging the fixed finite prime set $S_n$ (depending only on $n$ and the fixed $n$-fold geometry) to contain $S_{\eqs}$, $S_B$, and all primes ramifying in $E_n/\Q$, we have:
+\begin{equation}\label{eq:comp-disc}
+d(F) \;\le\; \sum_{p \in U} \log p \;+\; \sum_{p \in S_n} \log p \;+\; D_n \log D_n.
+\end{equation}
+Furthermore, whenever $(b', x_1, \dots, x_n)$ lies outside the exceptional locus of Proposition~\ref{prop:power-height} and carries the unique lift $t \in T(\Qbar)$ therein, we have
+\begin{equation}\label{eq:comp-contact}
+N^{(1)}_{S_n, F}(\Delta_T, t) \;\le\; \sum_{p \in U} \log p.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The degree bound $m := [F : \Q] \le D_n$ is immediate. Since $F$ is the compositum of $E_n$, $E_*(b')$, and $E_0(x_1), \dots, E_0(x_n)$, every rational prime $p$ ramifying in $F/\Q$ belongs to $U \cup S_n$. For each finite place $w \mid p$ of $F$ with ramification index $e_w$ and residue degree $f_w$, Serre's tame-and-wild different upper bound~\cite[Ch.~III, \S6, Remark~1 following Proposition~13, p.~58]{Ser79} gives $v_w(\mathfrak{D}_{F/\Q}) \le e_w - 1 + e_w v_p(e_w)$, with $v_p(e_w) = 0$ unless $p \mid e_w$ (which forces $p \le e_w \le m$). Multiplying by $f_w \log p$, summing over $w \mid p$, and using $\sum_{w \mid p} e_w f_w = m$ yields
+\[
+\frac{1}{m} \sum_{w \mid p} f_w\, v_w(\mathfrak{D}_{F/\Q})\, \log p \;\le\; \frac{1}{m} \sum_{w \mid p} (e_w - 1) f_w \log p + \frac{1}{m} \sum_{w \mid p} e_w f_w \bigl(v_p(e_w)\log p\bigr) \;\le\; \log p + \mathbf{1}_{p \le m}\,\log m.
+\]
+Summing over $p \in U \cup S_n$ and noting at most $m \le D_n$ primes satisfy $p \le m$ proves~\eqref{eq:comp-disc}. (Here $S_n$ is viewed as a finite set of rational primes, interpreted upstairs in Proposition~\ref{prop:power-height} as the set of all places of $E_n$ above $S_n$ together with the archimedean places; choosing $S_n$ to contain $S_{\eqs}, S_B$, and the ramified primes of $E_n/\Q$ before applying Theorem~\ref{thm:oai-v} ensures full compatibility.)
+
+For~\eqref{eq:comp-contact}, when $(b', x_1, \dots, x_n)$ admits the lift $t \in T(\Qbar)$ from Proposition~\ref{prop:power-height}, every finite place $w$ of $F$ not above $S_n$ contributing to $N^{(1)}_{S_n, F}(\Delta_T, t)$ lies over a rational prime $p \notin S_n$ at which either $b' \bmod w \in \overline{B' \setminus B^\circ}$ or $x_i \bmod w \in \overline{\partial\overline{M}}$ for some $i$. Restricting $w$ to $E_*(b')$ or $E_0(x_i)$ shows $p \in U$. For each $p \in U$,
+\[
+\frac{1}{m} \sum_{\substack{w \mid p \\ \text{contact}}} \log \#\kappa(w) \;=\; \frac{1}{m} \sum_{\substack{w \mid p \\ \text{contact}}} f_w \log p \;\le\; \frac{1}{m} \left(\sum_{w \mid p} e_w f_w\right) \log p \;=\; \log p.
+\]
+Summing over $p \in U$ yields~\eqref{eq:comp-contact}.
+\end{proof}
+
+\subsection{Universal Longest-Proper-Slice Descent and Proof of Theorem~\texorpdfstring{\ref{thm:shimura}}{1.1}}\label{sec:descent}
+
+\begin{lemma}[Universal longest-proper-slice descent]\label{lem:descent}
+Fix $n \ge 1$ and let $\overline{\mathcal{Y}} \to B^\circ \setminus B_n$ be a flat projective family of geometrically integral varieties of fiber dimension $r \ge 1$ defined over $E_n$, embedded in $\PP^{N_M}_{B^\circ \setminus B_n}$, with a fixed closed subscheme $\overline{Z}_n \subset \overline{\mathcal{Y}}^n_{B^\circ \setminus B_n}$ whose fiber $\overline{Z}_{n, b'} \subsetneq Y_{b'}^n$ is proper for every $b' \in B^\circ \setminus B_n$. Then there exist integers $\Delta_n, M_n \ge 1$ (depending only on the fixed family $\overline{\mathcal{Y}}$ and $\overline{Z}_n$) such that for every $b' \in (B^\circ \setminus B_n)(\Qbar)$ with $[E_*(b') : \Q] \le d_{B'}$ and every finite nonempty set $\mathcal{S} \subseteq Y_{b'}(\Qbar)$ of points with $[E_0(x) : \Q] \le d$ satisfying $\mathcal{S}^n \subseteq \overline{Z}_{n, b'}$, there exists a proper closed subvariety $W \subsetneq Y_{b'}$ such that:
+\begin{enumerate}
+\item $\mathcal{S} \subseteq W$;
+\item $W$ has at most $M_n$ geometric irreducible components, each of dimension at most $r - 1$ and projective degree at most $\Delta_n$;
+\item the Chow point $[W']$ of each geometric irreducible component $W'$ of $W$ has absolute degree $[\Q([W']) : \Q] \le M_n\, [E_n : \Q]\, d_{B'}\, d^{n-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $k \in \{0, 1, \dots, n - 1\}$, the projection $\pr_{1, \dots, k+1} : \overline{\mathcal{Y}}^n_{B^\circ \setminus B_n} \to \overline{\mathcal{Y}}^{k+1}_{B^\circ \setminus B_n}$ is flat and of finite presentation, hence universally open. Thus the open complement $\mathcal{U}_n := \overline{\mathcal{Y}}^n_{B^\circ \setminus B_n} \setminus \overline{Z}_n$ has open image $\pr_{1, \dots, k+1}(\mathcal{U}_n)$, and its complement
+\[
+\overline{\mathcal{W}}_k \;:=\; \overline{\mathcal{Y}}^{k+1}_{B^\circ \setminus B_n} \setminus \pr_{1, \dots, k+1}(\mathcal{U}_n) \;\subseteq\; \overline{\mathcal{Y}}^{k+1}_{B^\circ \setminus B_n}
+\]
+is a fixed closed subscheme defined over $E_n$. Viewing $\overline{\mathcal{W}}_k$ as a family over $\overline{\mathcal{Y}}^k_{B^\circ \setminus B_n}$ (with $\overline{\mathcal{Y}}^0_{B^\circ \setminus B_n} = B^\circ \setminus B_n$), Remark~\ref{rem:degree-bounds} yields uniform integers $\Delta_n, M_n \ge 1$ such that for all $0 \le k \le n - 1$ and every $(b', x_1, \dots, x_k) \in \overline{\mathcal{Y}}^k_{B^\circ \setminus B_n}(\Qbar)$, the fiber $(\overline{\mathcal{W}}_k)_{(b', x_1, \dots, x_k)} \subseteq Y_{b'}$ has at most $M_n$ geometric irreducible components, each of projective degree at most $\Delta_n$.
+
+Fix $b'$ and $\mathcal{S} \subseteq Y_{b'}(\Qbar)$ with $\mathcal{S}^n \subseteq \overline{Z}_{n, b'}$. For $0 \le k \le n$ and $\mathbf{x} = (x_1, \dots, x_k) \in \mathcal{S}^k$, put
+\[
+E_{\mathbf{x}} \;:=\; \bigl\{(y_{k+1}, \dots, y_n) \in Y_{b'}^{n-k} : (x_1, \dots, x_k, y_{k+1}, \dots, y_n) \in \overline{Z}_{n, b'}\bigr\}.
+\]
+For $k = 0$, $E_\emptyset = \overline{Z}_{n, b'} \subsetneq Y_{b'}^n$ is proper; for $k = n$, every $\mathbf{x} \in \mathcal{S}^n$ belongs to $\overline{Z}_{n, b'}$, so $E_{\mathbf{x}} = Y_{b'}^0$ is not proper. Choose a largest integer $k \in \{0, 1, \dots, n - 1\}$ admitting a prefix $\mathbf{x} = (x_1, \dots, x_k) \in \mathcal{S}^k$ with $E_{\mathbf{x}} \subsetneq Y_{b'}^{n-k}$, and set
+\[
+W \;:=\; (\overline{\mathcal{W}}_k)_{(b', x_1, \dots, x_k)} \;=\; \bigl\{y \in Y_{b'} : \{y\} \times Y_{b'}^{n-k-1} \subseteq E_{\mathbf{x}}\bigr\} \;\subseteq\; Y_{b'}.
+\]
+By maximality of $k$, every $y \in \mathcal{S}$ satisfies $E_{(x_1, \dots, x_k, y)} = Y_{b'}^{n-k-1}$, so $y \in W$ and hence $\mathcal{S} \subseteq W$. If $W = Y_{b'}$, then $Y_{b'}^{n-k} \subseteq E_{\mathbf{x}}$, contradicting properness of $E_{\mathbf{x}}$; since $Y_{b'}$ is geometrically integral of dimension $r$, every irreducible component of $W$ has dimension $\le r - 1$, degree $\le \Delta_n$, and there are at most $M_n$ components. Finally, $W$ is defined over $L_{\mathbf{x}} := E_n(b', x_1, \dots, x_k)$ of degree at most $[E_n : \Q]\, d_{B'}\, d^{n-1}$, and the Galois action on its at most $M_n$ geometric components fixes each Chow point $[W']$ on a subgroup of index at most $M_n$, proving~(3).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shimura} (Completion of Step~E)]
+Suppose for contradiction that Theorem~\ref{thm:shimura} fails. By Sections~\ref{sec:stepA}--\ref{sec:stepD} (Propositions~\ref{prop:adjoint}, \ref{prop:monodromy}, Lemma~\ref{lem:minimal}, Proposition~\ref{prop:maxvar}, and Proposition~\ref{prop:power-height}), we obtain a minimal failure family $\mathcal{Y} \to B_0$ of projective subvarieties $Y_b \subseteq \overline{Z}$ of fiber dimension $r \ge 1$ with rate $\varepsilon_0 > 0$, degree bounds $d, d_B$, sequence $(b_m, P_m, \mathcal{X}_m)$ ($\mathcal{X}_m \subset Y_{b_m} \cap Z \cap \mathcal{P}_d(P_m)$) avoiding every fixed proper closed subset of $B_0$ with $\#\mathcal{X}_m \exp(-\varepsilon_0 |P_m|) \to \infty$, and the uniform power inequality~\eqref{eq:power-height} with constant $c' > 0$ independent of $n$.
+
+Put $\delta := \min(1/4, \varepsilon_0 / 4)$, so $(1 - \delta) \ge e^{-2\delta} \ge e^{-\varepsilon_0 / 2}$. With the $n$-independent constants $C_0, C_B > 0$ from Lemma~\ref{lem:support}, fix one integer $n \ge n_0$ such that
+\begin{equation}\label{eq:choose-n}
+c'\, n \;>\; \max\!\left(\frac{4 C_0}{\delta},\; 2 C_B\right) + 1.
+\end{equation}
+With this fixed $n$, Proposition~\ref{prop:power-height} and Lemma~\ref{lem:compositum} specify $E_n \supseteq E_*$, $B_n \subsetneq B^\circ$, $Z_n \subsetneq \mathcal{Y}^n_{B^\circ \setminus B_n}$, $S_n$, the additive error $C_n$ of~\eqref{eq:power-height}, and $D_n$. Set $C'_n := C_n + \sum_{p \in S_n} \log p + D_n \log D_n$ and $C''_n := C'_n + 2 C_B$.
+
+By minimality in Lemma~\ref{lem:minimal}, after passing to a tail of the sequence $(b_m, P_m, \mathcal{X}_m)$:
+\begin{enumerate}
+\item every $b_m$ lifts to a point $b'_m \in (B^\circ \setminus B_n)(\Qbar)$ with $[E_*(b'_m) : \Q] \le d_{B'} := [E_* : \Q]\,(\deg \beta)\, d_B$;
+\item discarding the fixed relatively proper bad locus $E_{\bad, b_m} \subsetneq Y_{b_m}$ leaves subsets $\mathcal{X}_m^{(0)} := \mathcal{X}_m \setminus E_{\bad, b_m}$ still satisfying $\#\mathcal{X}_m^{(0)} \exp(-\varepsilon_0 |P_m|) \to \infty$.
+\end{enumerate}
+
+Apply Lemma~\ref{lem:compression} to $\mathcal{P} = \mathcal{X}_m^{(0)}$ with pool $P_m$, weights $w_p = \log p$, height $H(x) = 1 + h_{\overline{M}}(x) \ge 1$, and supports $B(x) = \supp(x) \subseteq P_m$ (satisfying~\eqref{eq:pt-supp}), obtaining $\mathcal{P}_m^* \subseteq \mathcal{X}_m^{(0)}$ with
+\begin{equation}\label{eq:pruned}
+\#\mathcal{P}_m^* \;\ge\; \frac{\delta}{2}\exp\!\left(-\frac{\varepsilon_0}{2} |P_m|\right) \#\mathcal{X}_m^{(0)}, \qquad \sum_{p \in \bigcup_{x \in \mathcal{P}_m^*} \supp(x)} \log p \;\le\; \frac{2 C_0}{\delta}\, \min_{x \in \mathcal{P}_m^*} \bigl(1 + h_{\overline{M}}(x)\bigr).
+\end{equation}
+Define the high-height survivor subset $\mathcal{S}_m := \{x \in \mathcal{P}_m^* : 1 + h_{\overline{M}}(x) > C''_n\}$. By Northcott's theorem, $\#(\mathcal{P}_m^* \setminus \mathcal{S}_m) \le N_{\North}(d, C''_n)$ is bounded independently of $m$ and $P_m$, so
+\begin{equation}\label{eq:survivors}
+\# \mathcal{S}_m \exp\!\left(-\frac{\varepsilon_0}{2} |P_m|\right) \;\longrightarrow\; \infty \qquad (m \to \infty),
+\end{equation}
+and in particular $\mathcal{S}_m \neq \emptyset$ for all sufficiently large $m$.
+
+We claim that $\mathcal{S}_m^n \subseteq Z_{n, b'_m}$ for every sufficiently large $m$. Indeed, if $(x_1, \dots, x_n) \in \mathcal{S}_m^n \setminus Z_{n, b'_m}$, then $(b'_m, x_1, \dots, x_n)$ carries the lift $t \in T(\Qbar)$ of Proposition~\ref{prop:power-height}, and combining~\eqref{eq:power-height}, \eqref{eq:comp-disc}--\eqref{eq:comp-contact}, \eqref{eq:base-supp}, and~\eqref{eq:pruned} gives
+\begin{align*}
+c'\, n\, \min_{x \in \mathcal{S}_m}\bigl(1 + h_{\overline{M}}(x)\bigr) + c'\, n\, h_{B'}(b'_m)
+&\;\le\; c' \sum_{i=1}^n \bigl(1 + h_{\overline{M}}(x_i) + h_{B'}(b'_m)\bigr) \\
+&\;\le\; d(F) + N^{(1)}_{S_n, F}(\Delta_T, t) + C_n \\
+&\;\le\; 2 \sum_{p \in \supp(b'_m)} \log p + 2 \sum_{p \in \bigcup_{i=1}^n \supp(x_i)} \log p + C'_n \\
+&\;\le\; 2 C_B\, h_{B'}(b'_m) + \frac{4 C_0}{\delta}\, \min_{x \in \mathcal{P}_m^*}\bigl(1 + h_{\overline{M}}(x)\bigr) + C''_n.
+\end{align*}
+Since $\mathcal{S}_m \subseteq \mathcal{P}_m^*$, we have $\min_{x \in \mathcal{P}_m^*}(1 + h_{\overline{M}}(x)) \le \min_{x \in \mathcal{S}_m}(1 + h_{\overline{M}}(x))$. Subtracting $2 C_B\, h_{B'}(b'_m) + \frac{4 C_0}{\delta} \min_{x \in \mathcal{S}_m}(1 + h_{\overline{M}}(x))$ from both sides and using~\eqref{eq:choose-n} (so $c' n - 2 C_B > 0$ and $c' n - 4 C_0 / \delta > 1$) together with $h_{B'}(b'_m) \ge 0$ yields
+\[
+\min_{x \in \mathcal{S}_m}\bigl(1 + h_{\overline{M}}(x)\bigr) \;\le\; C''_n,
+\]
+contradicting the definition $1 + h_{\overline{M}}(x) > C''_n$ on $\mathcal{S}_m$.
+
+Thus $\mathcal{S}_m^n \subseteq Z_{n, b'_m} \subseteq \overline{Z}_{n, b'_m}$ for all sufficiently large $m$. Applying Lemma~\ref{lem:descent} yields a proper closed subvariety $W_m \subsetneq Y_{b'_m}$ containing $\mathcal{S}_m$ with at most $M_n$ geometric irreducible components of dimension $\le r - 1$, degree $\le \Delta_n$, and Chow-point degree $\le d'_B := M_n [E_n : \Q] d_{B'} d^{n-1}$. By pigeonhole, one component $W'_m \subseteq W_m$ contains at least $\#\mathcal{S}_m / M_n$ points of $\mathcal{S}_m$. Passing to a subsequence of constant dimension $r' < r$ and a single irreducible component of the bounded-degree Chow variety contradicts Lemma~\ref{lem:minimal} by~\eqref{eq:survivors}. This completes the proof of Theorem~\ref{thm:shimura}.
+\end{proof}
+
+\section{Arithmetic Shafarevich Corollaries and Stretched-Exponential Lower Bounds}\label{sec:corollaries}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:av-curves}}{1.2} (PPAVs, Curves of Genus \texorpdfstring{$g \ge 2$}{g >= 2}, and Everywhere-Semistable \texorpdfstring{$K$}{K}-Classes)}\label{sec:proof-shaf}
+
+\begin{proof}[Proof of Theorem~\ref{thm:av-curves}]
+(1) \& (2)~Let $\mathcal{A}_{g, 3}$ be the connected fine moduli scheme over $\Z[1/3, \zeta_3]$ of principally polarized abelian varieties of dimension $g$ equipped with a symplectic full level-$3$ structure (with respect to the fixed primitive cube root of unity $\zeta_3$, \cite{MFK94}, \cite[Ch.~I, \S4]{FC90}). Its generic fiber $M := \mathcal{A}_{g, 3, \Q(\zeta_3)}$ is a connected neat pure Shimura variety over $E_0 = \Q(\zeta_3)$ with finite-type separated smooth integral model $\mathcal{M} = \mathcal{A}_{g, 3}$ over $\OO_{E_0}[1/3] = \Z[1/3, \zeta_3]$. Indeed, the full adelic level-$3$ compact open subgroup $K(3) \subset \GSp_{2g}(\A_f)$ (and hence $\Gamma(3) \subset \Sp_{2g}(\Z)$) is neat in the sense of~\cite[\S0.6]{Pin90}: at the prime $3$, every element of the $3$-component has the form $I + 3B$ with $B$ integral over $\Z_3$, so all eigenvalues (and every product of their integer powers) lie in $1 + 3\overline{\Z}_3$, which is torsion-free because the $3$-adic logarithm vanishes only at $1$ on $1 + 3\overline{\Z}_3$ (and the same holds for all conjugates).
+
+Let $K$ be a number field with $[K : \Q] \le D$, let $S$ be a finite set of finite places of $K$, and set
+\[
+P \;:=\; \{p \text{ prime} : \exists\, v \in S \text{ with } v \mid p\} \;\cup\; \{p \text{ prime} : p \mid \Disc(K)\},
+\]
+so $|P| \le |S| + \omega(\Disc(K))$ (and for fixed $K$, the fixed primes dividing $\Disc(K)$ contribute only a constant factor absorbed into $C(K, g, d, \varepsilon)$).
+
+Let $(A, \lambda)$ be a principally polarized abelian variety of dimension $g$ over an extension $L/K$ of degree $[L : K] \le d$ unramified outside $S$, with good reduction outside the places above $S$. Set $L' := L(A[3])$. Because the Galois action on $A[3]$ preserves the $\lambda$-Weil pairing up to the cyclotomic character $\chi_3 : G_L \to \F_3^\times$, we have $\zeta_3 \in L'$ and:
+\begin{itemize}
+\item $[L' : L] \le |\GSp_{2g}(\F_3)|$, hence $[L' : \Q] \le D' := D \cdot d \cdot |\GSp_{2g}(\F_3)|$;
+\item by the criterion of N\'eron--Ogg--Shafarevich, $A[3]$ extends to a finite \'etale group scheme over $\OO_{L, S \cup \{v \mid 3\}}$, so $L'/L$ is unramified outside $S \cup \{v \mid 3\}$, and hence $L'/\Q$ is unramified outside $P \cup \{3\}$;
+\item the N\'eron model $\mathcal{A}$ of $A$ over $\OO_{L', P \cup \{3\}}$ is an abelian scheme carrying the unique extension of $\lambda$ (by the N\'eron mapping property, and the extended symmetric isomorphism remains a polarization by~\cite[Ch.~I, \S1, p.~6]{FC90}) and a symplectic level-$3$ framing with respect to $\zeta_3 \in \OO_{L'}$, giving an integral section $x_{(A, \lambda)} \in \mathcal{A}_{g, 3}(\OO_{L', P \cup \{3\}})$.
+\end{itemize}
+
+By the same DVR-intersection / faithfully flat descent argument as in the proof of Lemma~\ref{lem:functoriality}, the geometric point $x_{(A, \lambda)}$ descends to an integral point over its minimal field of definition $E_0(x_{(A, \lambda)}) \subseteq L'$ away from $P \cup \{3\}$, so $x_{(A, \lambda)} \in \mathcal{I}(M, \mathcal{M}; P, D')$. Distinct $\Qbar$-isomorphism classes of $(A, \lambda)$ produce distinct geometric points of $M(\Qbar)$. Applying Theorem~\ref{thm:shimura} to $(M, \mathcal{M})$ with degree bound $D'$ and prime set $P$ bounds the total number of $\Qbar$-isomorphism classes by $C'(D, g, d, \varepsilon)\exp(\varepsilon |P|) \le C'(D, g, d, \varepsilon)\exp(\varepsilon(|S| + \omega(\Disc(K))))$, proving~(2) and~(1) for PPAVs. For smooth projective geometrically connected curves $C/L$ of genus $g \ge 2$ with good reduction outside $S$, the principally polarized Jacobian $(\Jac(C), \Theta_C)$ has good reduction outside $S$, and Torelli's theorem~\cite[Thm.~12.1]{Mil86} injects $\Qbar$-isomorphism classes of curves into $\Qbar$-isomorphism classes of PPAVs, establishing~(1) and~(2) for curves.
+
+(3)~Fix $K$ and a $\Qbar$-isomorphism class represented by an everywhere-semistable PPAV $(A_0, \lambda_0)/K$ with good reduction outside $S$. Let $(A, \lambda)/K$ be any other everywhere-semistable PPAV over $K$ with good reduction outside $S$ that is $\overline{K}$-isomorphic to $(A_0, \lambda_0)$, and let $\phi \in \mathcal{J} := \Isom_{\overline{K}}((A_0, \lambda_0), (A, \lambda))$. By Serre's lemma, $\Aut_{\overline{K}}(A_0, \lambda_0)$ acts faithfully on $A_0[3]$ preserving the Weil pairing with multiplier $1$, so $\#\mathcal{J} = \#\Aut_{\overline{K}}(A_0, \lambda_0) \le |\Sp_{2g}(\F_3)|$. At every finite place $v \nmid 3$ of $K$, both $A_0$ and $A$ have semistable reduction at $v$, so by Grothendieck's semistable monodromy theorem~\cite[Expos\'e~IX, Prop.~3.5]{SGA7}, the inertia group $I_v \subset G_{K_v}$ acts unipotently on $V_3(A_0)$ and $V_3(A)$, hence also unipotently on $\Hom_{\Q_3}(V_3(A_0), V_3(A))$ via $\sigma \cdot \psi := \sigma \circ \psi \circ \sigma^{-1}$. Since $\mathcal{J}$ embeds $G_K$-equivariantly into $\Hom_{\Q_3}(V_3(A_0), V_3(A))$ and is finite, every $\sigma \in I_v$ acts on the finite-dimensional $\Q_3$-span of the $I_v$-orbit of $\phi$ both unipotently and with finite order. In characteristic zero, the only unipotent operator of finite order is the identity, so $\sigma(\phi) = \phi$ for all $\sigma \in I_v$ and all $v \nmid 3$.
+
+Hence $[K(\phi) : K] \le |\Sp_{2g}(\F_3)|$ and $K(\phi)/K$ is unramified outside $\{v \mid 3\}$, completely independent of $S$. By Hermite--Minkowski, the compositum $K_g/K$ of all extensions of $K$ of degree $\le |\Sp_{2g}(\F_3)|$ unramified outside $\{v \mid 3\}$ is a single finite Galois extension depending solely on $(K, g)$. Applying the identical unipotent-inertia argument with $(A, \lambda) = (A_0, \lambda_0)$ shows that every geometric polarized automorphism in $\Aut_{\overline{K}}(A_0, \lambda_0)$ is already defined over $K_g$, so the Galois action on $\Aut_{\overline{K}}(A_0, \lambda_0)$ factors through $\Gal(K_g/K)$. Every everywhere-semistable $K$-form $(A, \lambda)$ of $(A_0, \lambda_0)$ therefore splits over $K_g$, corresponding to a class in $H^1(\Gal(K_g/K), \Aut_{\overline{K}}(A_0, \lambda_0))$, whose cardinality is at most $|\Sp_{2g}(\F_3)|^{[K_g : K]} =: B(K, g)$. Multiplying~(1) (at $d = 1$) by $B(K, g)$ proves~(3) for PPAVs.
+
+For curves $C_0, C/K$ of genus $g \ge 2$ with everywhere-semistable reduction and good reduction outside $S$, Deligne and Mumford~\cite[Thm.~2.4]{DM69} ensure that $\Jac(C_0)$ and $\Jac(C)$ are everywhere-semistable PPAVs over $K$ with good reduction outside $S$. By Torelli's theorem~\cite[Thm.~12.1]{Mil86}, the $G_K$-equivariant map $\Isom_{\overline{K}}(C_0, C) \to \Isom_{\overline{K}}((\Jac(C_0), \Theta_{C_0}), (\Jac(C), \Theta_C))$ is injective (including for hyperelliptic curves, as the hyperelliptic involution acts by $-1 \neq +1$ on the Jacobian). Thus every $\psi \in \Isom_{\overline{K}}(C_0, C)$ is fixed by $I_v$ for all $v \nmid 3$, so $K(\psi)$ lies in the finite Galois compositum $K_g^{\cur}/K$ of all extensions of degree $\le \max(84(g-1), |\Sp_{2g}(\F_3)|)$ unramified outside $\{v \mid 3\}$; taking $C = C_0$ likewise defines all of $\Aut_{\overline{K}}(C_0)$ over $K_g^{\cur}$. Counting $1$-cocycles in $H^1(\Gal(K_g^{\cur}/K), \Aut_{\overline{K}}(C_0))$ multiplies the geometric bound by at most $(84(g-1))^{[K_g^{\cur}:K]}$, proving~(3) for curves.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:moduli}}{1.5} (Period Transfer on Moduli Stacks)}\label{sec:proof-stacks}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moduli}]
+Enlarge $E_0$ to the fixed finite extension $E_1/E_0$ (absorbing the finitely many rational primes ramifying in $E_1/\Q$, the finitely many connected components of $M$, and the factor $[E_1 : E_0]$ on degrees). Fixing a finite-type separated integral model $\mathcal{M}$ of $M$ over $\OO_{E_1}[1/N_1]$ for a suitable multiple $N_1$ of $N_0$, both the representable finite \'etale stack surjection $\mathcal{F}' \to \mathcal{F}_{E_1}$ and the algebraic morphism $\Phi : \mathcal{F}' \to M$ spread out over $\OO_{E_1}[1/N_1]$ to a representable finite \'etale surjection $\widetilde{\mathcal{F}}' \to \widetilde{\mathcal{F}}_{\OO_{E_1}[1/N_1]}$ and a morphism $\widetilde{\Phi} : \widetilde{\mathcal{F}}' \to \mathcal{M}$ (spreading out on a finite-type \'etale scheme atlas and its \'etale relation by finite presentation, quasi-compact quasi-separated diagonal, and descent).
+
+To obtain a uniform geometric fiber bound, choose a quasi-compact \'etale scheme atlas $U \to \mathcal{F}'$ on the generic fiber over $E_1$. Since $\mathcal{F}' \to M$ has zero-dimensional geometric fibers and $U \to \mathcal{F}'$ is \'etale, the composite scheme morphism $U \to M$ is quasi-finite of finite type, hence has uniformly bounded geometric fiber cardinality $\le \mu$. Because every geometric isomorphism class in $\mathcal{F}'(\Qbar)$ above a point $y \in M(\Qbar)$ has a representative in $U(\Qbar)$ mapping to $y$, at most $\mu$ geometric isomorphism classes in $\mathcal{F}'(\Qbar)$ map to any given $y \in M(\Qbar)$ (no arithmetic lifting to $U$ is needed).
+
+Now let $x : \Spec \OO_{L, P \cup \{p \mid N_0\}} \to \widetilde{\mathcal{F}}$ be an integral object over an extension $L/E_0$ of degree $[L : \Q] \le d$ unramified outside $P \cup P_0$. Put $L_1 := L \cdot E_1$, and pull back the representable finite \'etale surjection $\widetilde{\mathcal{F}}' \to \widetilde{\mathcal{F}}_{\OO_{E_1}[1/N_1]}$ along $x|_{\OO_{L_1, P \cup \{p \mid N_1\}}}$. Because a finite algebraic space over a scheme is a scheme, the fiber product is a finite \'etale surjective scheme cover of $\Spec \OO_{L_1, P \cup \{p \mid N_1\}}$ of bounded degree $e_0$. Taking any connected component over the normal Dedekind base yields an integral lifted object $x' \in \widetilde{\mathcal{F}}'(\OO_{L', P \cup \{p \mid N_1\}})$ over a finite extension $L'/L_1$ of degree $[L' : L_1] \le e_0$ unramified outside $P \cup \{p \mid N_1\}$, with $[L' : \Q] \le d' := e_0 [E_1 : \Q] d$ and $L'/\Q$ unramified outside $P \cup \{p \mid N_1 \Disc(E_1)\}$. Pushing forward by $\widetilde{\Phi}$ gives an integral section $\widetilde{\Phi}(x') \in \mathcal{M}(\OO_{L', P \cup \{p \mid N_1\}})$, whose generic point $y := \Phi(x') \in M(\Qbar)$ descends to an integral point over its minimal field $E_1(y) \subseteq L'$ away from $P \cup \{p \mid N_1\}$ by the valuation-intersection / faithful-flatness argument of Lemma~\ref{lem:functoriality}. Applying Theorem~\ref{thm:shimura} to each of the finitely many connected components of $(M, \mathcal{M})$ with degree bound $d'$ and multiplying by $\mu$ bounds the total number of $\Qbar$-isomorphism classes by $C(\mathcal{F}, \widetilde{\mathcal{F}}, d, \varepsilon)\exp(\varepsilon |P|)$.
+
+We verify the two polarized moduli specializations (taking $P$ to consist of the rational primes below $S$ together with the fixed primes ramifying in $K$ and the fixed data, with absolute degree bound $d [K : \Q]$ before enlarging to $E_1$):
+\begin{enumerate}
+\item \emph{Primitively polarized hyperk\"ahler varieties (including K3 surfaces).} Fix the dimension $2n$ and top self-intersection $\lambda^{2n}$ (determined by the deformation type and Beauville--Bogomolov degree via the Fujiki relation), using the relative Picard class convention of~\cite[Definition~2.6]{FLTZ22} so scalar automorphisms do not occur. By Fu, Li, Takamatsu, and Zou~\cite[Proposition~4.1]{FLTZ22} (incorporating Koll\'ar--Matsusaka / Huybrechts finiteness of deformation types for fixed $(2n, \lambda^{2n})$), the polarized moduli stack $\mathcal{F}$ over $\Q$ is a smooth separated Deligne--Mumford stack of finite type. Work componentwise over the finitely many geometric connected components after a fixed finite extension. The second Betti number $b_2$ is locally constant on $\mathcal{F}$ and satisfies $b_2 \ge 3$ (the symplectic form, its conjugate, and the ample class are linearly independent in $H^2$ by Hodge type). On any component with $b_2 = 3$, the polarized period line is isotropic inside the nondegenerate two-dimensional orthogonal complement of the polarization class; since a nondegenerate quadratic form in two variables has only two complex isotropic lines, local Torelli (\cite{Deb20}, noting $H^1(\OO) = 0$ fixes the polarization class locally) forces the polarized deformation space to be zero-dimensional. By finite type, a zero-dimensional Deligne--Mumford stack has a quasi-compact \'etale atlas with only finitely many geometric points, so all components with $b_2 = 3$ contribute only finitely many geometric classes altogether, independently of the field and excluded primes. On every remaining component, we have $b_2 > 3$, so~\cite[Definition~4.2 and Lemma~4.3]{FLTZ22} supply the representable finite \'etale orientation double cover, \cite[Proposition~4.7]{FLTZ22} supplies representable finite \'etale level stack covers $\mathcal{F}' \to \mathcal{F}$, and~\cite[Theorem~5.7 and Proposition~5.9]{FLTZ22} construct an algebraic orthogonal period morphism $\Phi : \mathcal{F}' \to M$ into a neat orthogonal Shimura variety for signature $(2, b_2 - 3)$ at sufficiently small admissible level. By local Torelli on deformation charts, $\Phi$ has zero-dimensional geometric fibers (even when $\mathcal{F}'$ carries a finite ineffective stabilizer). As~\cite[warning before Corollary~4.9]{FLTZ22} emphasizes, $\mathcal{F}'$ need not be a scheme (for instance when automorphisms act trivially on $H^2$), which is why the stack-level cover hypothesis of Theorem~\ref{thm:moduli} is essential. The theorem applies directly to objects integral in any fixed finitely presented spread of $\mathcal{F}$ (cf.~\cite[Remark~4.4]{FLTZ22}).
+\item \emph{Smooth cubic fourfolds.} By Madapusi Pera~\cite[\S5.13]{MP15b}, the moduli stack $\mathcal{F}_{\cub}$ of smooth cubic fourfolds over $\Q$ admits a finite \'etale determinant double cover from primitive fourth cohomology and representable finite \'etale level covers $\mathcal{F}'_{\cub} \to \mathcal{F}_{\cub}$ over a finite extension, with an algebraic open-immersion period morphism $\Phi : \mathcal{F}'_{\cub} \to M$ to a neat orthogonal Shimura variety (signature $(20, 2)$ up to sign) at sufficiently small level (\cite[Theorem~5.14(1)]{MP15b}, applied on the characteristic-zero fiber). Smooth cubic hypersurfaces over $\OO_{L, S}$ give integral objects of the natural hypersurface spread of $\mathcal{F}_{\cub}$, so Theorem~\ref{thm:moduli} applies directly. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Scope discipline on unpolarized objects]\label{rem:unpolarized}
+Theorem~\ref{thm:moduli} requires good reduction \emph{as objects of the fixed integral spread of the polarized moduli stack} (preserving ampleness and degree of the polarization, cf.~\cite[Remark~4.4]{FLTZ22}). We do not assert an automatic extension to unpolarized K3 or Enriques surfaces: unpolarized K3 surfaces can admit infinite automorphism groups and polarizations can fail to remain ample under specialization, requiring additional arithmetic input beyond a fixed quasi-finite moduli stack.
+\end{remark}
+
+\subsection{Stretched-Exponential Lower Bounds in Every Dimension \texorpdfstring{$g \ge 1$}{g >= 1}}\label{sec:lower}
+
+\begin{proposition}[Stretched-exponential lower bounds for $\mathcal{M}_g$ and $\mathcal{A}_g$ in every $g \ge 1$]\label{prop:lower}
+Fix an integer $g \ge 1$ and any real exponent $0 < \beta < 2 - \sqrt{2}$. There exist arbitrarily large finite sets $S$ of rational primes (depending on $g$ and $\beta$) such that:
+\begin{itemize}
+\item if $g = 1$, there are at least $\exp(|S|^\beta)$ pairwise $\Qbar$-nonisomorphic elliptic curves over $\Q$ with good reduction outside $S$;
+\item if $g \ge 2$, there are at least $\exp(|S|^\beta)$ pairwise $\Qbar$-nonisomorphic smooth projective curves of genus $g$ over $\Q$---and hence at least $\exp(|S|^\beta)$ pairwise $\Qbar$-nonisomorphic principally polarized abelian varieties of dimension $g$ over $\Q$---having good reduction outside $S$.
+\end{itemize}
+(Here $2 - \sqrt{2} \approx 0.5858 > 1/2$, following Konyagin--Soundararajan~\cite[Theorem~1]{KS07}, improving Erd\H{o}s--Stewart--Tijdeman~\cite[Theorem~4]{EST88}.)
+\end{proposition}
+
+\begin{proof}
+Fix an intermediate exponent $\beta' \in (\beta, 2 - \sqrt{2})$, and put $P_g := \{p \text{ prime} : p \mid 2g\}$ and $r_g := |P_g|$. By Konyagin and Soundararajan~\cite[Theorem~1]{KS07}, there exist arbitrarily large finite sets $S_0$ of $s_0$ rational primes such that $a + b = c$ has at least $\exp(s_0^{\beta'})$ solutions in coprime nonzero integers $a, b, c$ whose prime factors all lie in $S_0$. Sorting the three absolute values $\{|a|, |b|, |c|\}$ of any nonzero solution gives a coprime \emph{positive} triple $a' + b' = c'$ (losing at most a factor of $48$ from signs and permutations), yielding at least $N(s_0) := \frac{1}{48}\exp(s_0^{\beta'})$ distinct rational numbers $t := a' / c' \in \Z_{S_0}^\times$ with $1 - t = b' / c' \in \Z_{S_0}^\times$ (since $\gcd(a', c') = 1$ and $a', b', c' > 0$ recover $(a', b', c')$ uniquely from $a'/c'$). Put $S := S_0 \cup P_g$, so $s_0 \le |S| \le s_0 + r_g$.
+
+For $g = 1$, each Legendre curve $E_t : y^2 = x(x - 1)(x - t)$ over $\Q$ has discriminant $\Delta(E_t) = 16 t^2 (1 - t)^2 \in \Z_S^\times$ (since $2 \in P_1 \subseteq S$), hence good reduction outside $S$, and $j(E_t) = 256(t^2 - t + 1)^3 / (t^2(1 - t)^2)$ has degree $6$ in $t$, giving at least $N(s_0) / 6 \ge \exp(|S|^\beta)$ distinct $\Qbar$-isomorphism classes for $s_0$ sufficiently large.
+
+For $g \ge 2$, attach to each $t$ the smooth projective hyperelliptic curve of genus $g$ over $\Q$ given by
+\[
+C_{g, t} : y^2 \;=\; f_t(x) \;:=\; x(x^g - 1)(x^g - t).
+\]
+\begin{enumerate}
+\item \emph{Good reduction outside $S$.} Since $\deg f_t = 2g + 1$ is odd, $f_t \in \Z_S[x]$ is monic, and $2 \in P_g \subseteq S$, the chart at infinity $u = 1/x, v = y/x^{g+1}$ has equation $v^2 = u(1 - u^g)(1 - t u^g)$ (smooth at $u = 0$ over $\Z_S$), so $C_{g, t}$ has good reduction at every prime $p \notin S$ provided $\disc(f_t) \in \Z_S^\times$. Using the roots $0$, $\mu_g$, and $t^{1/g} \mu_g$ over $\Qbar$, we compute
+\[
+|\disc(f_t)| \;=\; |\Res(x, x^g - 1)|^2\, |\Res(x, x^g - t)|^2\, |\disc(x^g - 1)|\, |\disc(x^g - t)|\, |\Res(x^g - 1, x^g - t)|^2.
+\]
+Directly, $|\Res(x, x^g - 1)| = 1$, $|\Res(x, x^g - t)| = |t|$, $|\disc(x^g - 1)| = g^g$, $|\disc(x^g - t)| = g^g |t|^{g-1}$, and $|\Res(x^g - 1, x^g - t)| = \prod_{\zeta \in \mu_g}|\zeta^g - t| = |1 - t|^g$, giving
+\[
+|\disc(f_t)| \;=\; g^{2g}\, |t|^{g + 1}\, |1 - t|^{2g}.
+\]
+Since every prime dividing $2g$ lies in $P_g \subseteq S$ and $t, 1 - t \in \Z_S^\times$, we have $\disc(f_t) \in \Z_S^\times$, so every $C_{g, t}$ has good reduction outside $S$.
+\item \emph{Uniformly bounded fiber cardinality.} Fix $t'$. Any $\Qbar$-isomorphism $\psi : C_{g, t} \xrightarrow{\sim} C_{g, t'}$ descends (by uniqueness of the degree-$2$ map to $\PP^1$ for $g \ge 2$) to a M\"obius transformation $\gamma \in \PGL_2(\Qbar)$ mapping the $(2g + 2)$-element branch locus $B_t = \{0, \infty\} \cup \mu_g \cup t^{1/g} \mu_g$ bijectively onto $B_{t'}$. Because a M\"obius transformation is uniquely determined by the ordered triple $(\gamma(0), \gamma(\infty), \gamma(1))$ of three distinct points in $B_{t'}$, and $\gamma(t^{1/g})$ is one of the remaining $2g - 1$ points $w \in B_{t'}$, the value $t^{1/g} = \gamma^{-1}(w)$---and hence $t = (t^{1/g})^g$---is uniquely determined by the ordered quadruple $(\gamma(0), \gamma(\infty), \gamma(1), w) \in B_{t'}^4$. Thus at most $(2g + 2)(2g + 1)(2g)(2g - 1)$ values of $t$ lie in the same $\Qbar$-isomorphism class as $C_{g, t'}$.
+\end{enumerate}
+For $s_0$ sufficiently large, the curves $\{C_{g, t}\}$ therefore yield at least $N(s_0) / ((2g + 2)(2g + 1)(2g)(2g - 1)) \ge \exp(|S|^\beta)$ pairwise $\Qbar$-nonisomorphic smooth projective curves of genus $g$ over $\Q$ with good reduction outside $S$. Passing to their principally polarized Jacobians via Torelli's theorem~\cite[Thm.~12.1]{Mil86} yields the identical lower bound for principally polarized abelian varieties of dimension $g$ over $\Q$.
+\end{proof}
+
+\subsection{Proof of Corollary~\texorpdfstring{\ref{cor:elliptic}}{1.4} (Exact Two-Term Asymptotic for Unrestricted Elliptic Twists)}\label{sec:proof-elliptic}
+
+\begin{proof}[Proof of Corollary~\ref{cor:elliptic}]
+For each $j$-invariant represented by an elliptic curve over $K$ with good reduction outside $S$, fix a short Weierstrass representative $y^2 = x^3 + Ax + B$ over $K$ having good reduction outside $S$. In characteristic zero, the only coordinate changes preserving short Weierstrass form and the origin scale $(A, B)$ by $(u^4, u^6)$ for $u \in K^\times$. Thus all $K$-twists sharing this $j$-invariant are parametrized by $K^\times / K^{\times m}$ as follows: for $j = 0$ ($A = 0$), multiply $B$ by $t$ with $m = 6$; for $j = 1728$ ($B = 0$), multiply $A$ by $t$ with $m = 4$; for $j \notin \{0, 1728\}$ ($AB \neq 0$), replace $(A, B)$ by $(t^2 A, t^3 B)$ with $m = 2$ (if $y^2 = x^3 + A'x + B'$ has the same $j$-invariant, then $(A'/A)^3 = (B'/B)^2$, so $t = (B'/B)/(A'/A)$ realizes the twist). Both exceptional invariants $j = 0$ ($y^2 = x^3 + 1$) and $j = 1728$ ($y^2 = x^3 + x$) occur with good reduction outside $S$, because all places above $2$ and $3$ belong to $S$; hence $J_K(S) \ge 2$.
+
+At any finite place $v \notin S$, because $2$ and $3$ are units at $v$, the chosen representative admits a local integral short Weierstrass equation with unit discriminant at $v$. Twisting by $t \in K^\times$ multiplies this discriminant by $t^{12/m}$. Since discriminant valuations of $K_v$-isomorphic short Weierstrass equations agree modulo $12$, the twisted curve has good reduction at $v$ if and only if $12 \mid (12/m) v(t)$, i.e., $m \mid v(t)$ (conversely, if $m \mid v(t)$, multiplying $t$ by an $m$-th power yields a local $v$-unit, whose twisted equation still has unit discriminant at $v$).
+
+The twist classes $[t] \in K^\times / K^{\times m}$ satisfying $m \mid v(t)$ for all $v \notin S$ fit into the exact sequence
+\[
+1 \longrightarrow \OO_{K, S}^\times / (\OO_{K, S}^\times)^m \longrightarrow \bigl\{[t] \in K^\times / K^{\times m} : m \mid v(t)\ \forall v \notin S\bigr\} \longrightarrow \Cl(\OO_{K, S})[m] \longrightarrow 1,
+\]
+where the right-hand map sends $[t]$ to the class of the fractional $\OO_{K, S}$-ideal $\mathfrak{a}$ with $\mathfrak{a}^m = t \OO_{K, S}$. By Dirichlet's $S$-unit theorem, $\OO_{K, S}^\times \cong \mu(K) \times \Z^{s + r_1 + r_2 - 1}$, so $|\OO_{K, S}^\times / (\OO_{K, S}^\times)^m| = |\mu_m(K)|\, m^{s + r_1 + r_2 - 1}$, and the exact sequence gives precisely $H_m$ twists with good reduction outside $S$.
+
+Summing over all $J_K(S)$ represented $j$-invariants establishes the exact identity
+\[
+N_K(S) \;=\; H_6 + H_4 + H_2\bigl(J_K(S) - 2\bigr).
+\]
+Because $\Cl(\OO_{K, S})$ is a quotient of the fixed finite class group $\Cl(\OO_K)$, we have $1 \le |\Cl(\OO_{K, S})[m]| \le |\Cl(\OO_K)| = O_K(1)$ for every $m$, so $H_2 \asymp_K 2^s$, $H_4 \asymp_K 4^s$, and $H_6 \asymp_K 6^s$. Applying Theorem~\ref{thm:av-curves}(1) (at $g = 1, d = 1$) gives $J_K(S) \ll_{K, \varepsilon} \exp(\varepsilon s)$ uniformly in the primes in $S$, whence $H_2(J_K(S) - 2) = O_{K, \varepsilon}((2 e^\varepsilon)^s)$ and $H_6 / N_K(S) \to 1$ as $s \to \infty$ uniformly in the primes in $S$. Over $K = \Q$ ($r_1 = 1, r_2 = 0$, $\Cl(\Z_S) = 1$, $|\mu_m(\Q)| = 2$ for $m \in \{2, 4, 6\}$), this evaluates verbatim to $N_\Q(S) = 2 \cdot 6^s + 2 \cdot 4^s + O_\varepsilon((2 e^\varepsilon)^s)$. Finally, for any $0 < \beta < \gamma < 2 - \sqrt{2}$, applying Proposition~\ref{prop:lower} ($g = 1$) with exponent $\gamma$ and adjoining $\{2, 3\}$ to the resulting arbitrarily large prime sets $S_1$ yields sets $S = S_1 \cup \{2, 3\}$ of size $s \le |S_1| + 2$ with $J_\Q(S) \ge \exp(|S_1|^\gamma) \ge \exp((s - 2)^\gamma) \ge \exp(s^\beta)$ for sufficiently large $s$, so $H_2(J_\Q(S) - 2) / 2^s = 2(J_\Q(S) - 2)$ grows faster than every polynomial in $s$, proving that the exponential base $2$ in the error term cannot be lowered.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:shimura}, \ref{thm:av-curves}, and~\ref{thm:moduli} establish norm-free subexponential upper bounds $\exp(\varepsilon |S|)$ across neat pure Shimura varieties and polarized moduli spaces, while Proposition~\ref{prop:lower} yields worst-case stretched-exponential lower bounds $\exp(|S|^{2-\sqrt{2}-o(1)})$ for $\mathcal{M}_g$ and $\mathcal{A}_g$ in every genus $g \ge 1$, leaving a gap between the known upper and lower growth rates. Three natural open directions emerge directly from our proofs.
+
+First, for curves and abelian varieties, our upper and lower bounds still leave open the exact subexponential growth exponent in the band shaded in Figure~\ref{fig:shafarevich}(b). For $S$-units ($g=1$), the constructions of Erd\H{o}s--Stewart--Tijdeman~\cite{EST88} and Konyagin--Soundararajan~\cite{KS07} suggest that stretched-exponential growth of shape $\exp(|S|^\theta)$ with $\theta \in [2-\sqrt{2}, 1)$ may govern the true worst-case extremal counts across every genus, motivating the following conjecture:
+
+\begin{conjecture}[Sharp Subexponential Growth Exponent]\label{conj:exponent}
+For every integer $g \ge 1$, let $J_{\Q, g}(S)$ denote the number of $\Qbar$-isomorphism classes of smooth projective curves of genus $g$ over $\Q$ (elliptic curves when $g = 1$) with good reduction outside a finite set $S$ of rational primes. There exists a constant $\theta_g \in [2 - \sqrt{2}, 1)$ such that
+\[
+\limsup_{|S| \to \infty} \frac{\log \log J_{\Q, g}(S)}{\log |S|} \;=\; \theta_g,
+\]
+and in particular $J_{\Q, g}(S) \le \exp\bigl(|S|^{\theta_g + o(1)}\bigr)$ uniformly in the primes in $S$.
+\end{conjecture}
+
+Second, the constants $C(M, \mathcal{M}, d, \varepsilon)$ in Theorem~\ref{thm:shimura} are ineffective because our proof relies on minimal Chow-family induction (Lemma~\ref{lem:minimal}) and KSBA stable reduction (Proposition~\ref{prop:maxvar}), and the support-compression step (Lemma~\ref{lem:compression}) trades an explicit prime-size dependence for an arbitrary $\varepsilon > 0$. Removing the dependence on minimal-family contradiction would also sharpen the $O_\varepsilon((2e^\varepsilon)^s)$ remainder in Corollary~\ref{cor:elliptic}, leading to the following conjecture:
+
+\begin{conjecture}[Effective Constants and Explicit Subexponential Rates]\label{conj:effective}
+In Theorem~\ref{thm:shimura}, there exists an explicit decreasing function $\psi_{M, \mathcal{M}, d}(s) \to 0$ as $s \to \infty$ (for instance $\psi(s) = O(s^{-\eta})$ or $O((\log s)^{-c})$) together with an effectively computable constant $C_{\mathrm{eff}}(M, \mathcal{M}, d)$ such that $\#\mathcal{I}(M, \mathcal{M}; P, d) \le C_{\mathrm{eff}}(M, \mathcal{M}, d)\,\exp(|P|\,\psi_{M, \mathcal{M}, d}(|P|))$ for every finite set $P$ of rational primes.
+\end{conjecture}
+
+Third, Theorem~\ref{thm:moduli} operates on separated finite-type polarized Deligne--Mumford moduli stacks mapping quasi-finitely to neat pure Shimura varieties (Remark~\ref{rem:unpolarized}). While qualitative unpolarized Shafarevich finiteness for K3 surfaces over a fixed number field is known (see~\cite{FLTZ22}, building on She), extending norm-free subexponential bounds to unpolarized K3 surfaces---where infinite automorphism groups and specialization of ample classes intervene---remains open, suggesting the following quantitative conjecture:
+
+\begin{conjecture}[Norm-Free Subexponential Bounds for Unpolarized K3 Surfaces]\label{conj:unpolarized}
+For a fixed number field $K$, degree bound $d \ge 1$, and $\varepsilon > 0$, there exists $C(K, d, \varepsilon) > 0$ such that for every finite set $S$ of finite places of $K$, the total number of $\Qbar$-isomorphism classes of unpolarized K3 surfaces over extensions $L/K$ of degree at most $d$ unramified outside $S$ having good reduction outside $S$ is at most $C(K, d, \varepsilon)\,\exp(\varepsilon |S|)$.
+\end{conjecture}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+{\footnotesize
+\begin{thebibliography}{99}
+\addtolength{\itemsep}{-1.5pt}
+
+\bibitem{And92}
+Y.~Andr\'e, \emph{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, Compositio Math.~\textbf{82} (1992), no.~1, 1--24.
+
+\bibitem{AT16}
+K.~Ascher and A.~Turchet, \emph{A fibered power theorem for pairs of log general type}, Algebra \& Number Theory~\textbf{10} (2016), no.~7, 1581--1600.
+
+\bibitem{BM21}
+A.~J.~Best and B.~Matschke, \emph{Elliptic curves with good reduction outside of the first six primes}, in \emph{Arithmetic, Geometry, Number Theory, and Computation}, Simons Symposia, Springer, 2021, pp.~215--235 (\texttt{arXiv:2007.10535}).
+
+\bibitem{BS96}
+F.~Beukers and H.~P.~Schlickewei, \emph{The equation $x + y = 1$ in finitely generated groups}, Acta Arith.~\textbf{78} (1996), no.~2, 189--199.
+
+\bibitem{BCHM10}
+C.~Birkar, P.~Cascini, C.~D.~Hacon, and J.~McKernan, \emph{Existence of minimal models for varieties of log general type}, J.~Amer.\ Math.\ Soc.~\textbf{23} (2010), no.~2, 405--468 (\texttt{arXiv:math/0610203v2}).
+
+\bibitem{BC20}
+Y.~Brunebarbe and B.~Cadorel, \emph{Hyperbolicity of varieties supporting a variation of Hodge structure}, Int.\ Math.\ Res.\ Not.\ IMRN~\textbf{2020}, no.~6, 1601--1609 (\texttt{arXiv:1707.01327}).
+
+\bibitem{Deb20}
+O.~Debarre, \emph{Hyper-K\"ahler manifolds}, Milan J.~Math.~\textbf{90} (2022), no.~2, 305--387 (with an appendix by E.~Macr\`\i; \texttt{arXiv:1810.02087}).
+
+\bibitem{Del71}
+P.~Deligne, \emph{Travaux de Shimura}, S\'eminaire Bourbaki, Exp.~389, Lecture Notes in Math.~\textbf{244}, Springer, 1971, pp.~123--165.
+
+\bibitem{Del79}
+P.~Deligne, \emph{Vari\'et\'es de Shimura: interpr\'etation modulaire, et techniques de construction de mod\`eles canoniques}, Proc.\ Sympos.\ Pure Math.~\textbf{33}, Part~2, Amer.\ Math.\ Soc., 1979, pp.~247--289.
+
+\bibitem{DM69}
+P.~Deligne and D.~Mumford, \emph{The irreducibility of the space of curves of given genus}, Publ.\ Math.\ IH\'ES~\textbf{36} (1969), 75--109.
+
+\bibitem{ELV23}
+J.~S.~Ellenberg, B.~Lawrence, and A.~Venkatesh, \emph{Sparsity of integral points on moduli spaces of varieties}, Int.\ Math.\ Res.\ Not.\ IMRN~\textbf{2023}, no.~17, 15073--15101 (\texttt{arXiv:2109.01043}).
+
+\bibitem{EST88}
+P.~Erd\H{o}s, C.~L.~Stewart, and R.~Tijdeman, \emph{Some Diophantine equations with many solutions}, Compositio Math.~\textbf{66} (1988), no.~1, 37--56.
+
+\bibitem{Eve84}
+J.-H.~Evertse, \emph{On equations in $S$-units and the Thue--Mahler equation}, Invent.\ Math.~\textbf{75} (1984), no.~3, 561--584.
+
+\bibitem{Fal83}
+G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent.\ Math.~\textbf{73} (1983), no.~3, 349--366.
+
+\bibitem{FC90}
+G.~Faltings and C.-L.~Chai, \emph{Degeneration of Abelian Varieties}, Ergebnisse der Mathematik~\textbf{22}, Springer, 1990.
+
+\bibitem{FLTZ22}
+L.~Fu, Z.~Li, T.~Takamatsu, and H.~Zou, \emph{Unpolarized Shafarevich conjectures for hyper-K\"ahler varieties}, Algebraic Geometry~\textbf{13} (2026), no.~5, 598--638 (\texttt{arXiv:2203.10391v2}, dated April 10, 2026).
+
+\bibitem{Goe26a}
+D.~Goel, \emph{Effective Shafarevich, isogeny, and unfixed-conductor Northcott bounds for abelian varieties}, preprint, December 2026, \url{https://hexagonmath.org/2612.01092}
+
+\bibitem{Goe26b}
+D.~Goel, \emph{Effective and quantitative Shafarevich bounds for K3, Enriques, hyperk\"ahler, and two-quadric varieties}, preprint, December 2026, \url{https://hexagonmath.org/2612.01120}
+
+\bibitem{Goe26c}
+D.~Goel, \emph{Breaking the exponential barrier for unit equations and toric Mordell--Lang: iterated sumsets are near-maximal}, preprint, December 2026, \url{https://hexagonmath.org/2612.01634}
+
+\bibitem{Goe26d}
+D.~Goel, \emph{$S$-unit counts are subexponential; minimal elliptic integral points are uniformly bounded}, preprint, December 2026, \url{https://hexagonmath.org/2612.01636}
+
+\bibitem{EGAIV3}
+A.~Grothendieck, \emph{\'El\'ements de g\'eom\'etrie alg\'ebrique.\ IV.\ \'Etude locale des sch\'emas et des morphismes de sch\'emas (Troisi\`eme partie)}, Publ.\ Math.\ IH\'ES~\textbf{28} (1966).
+
+\bibitem{EGAIV4}
+A.~Grothendieck, \emph{\'El\'ements de g\'eom\'etrie alg\'ebrique.\ IV.\ \'Etude locale des sch\'emas et des morphismes de sch\'emas (Quatri\`eme partie)}, Publ.\ Math.\ IH\'ES~\textbf{32} (1967).
+
+\bibitem{SGA7}
+A.~Grothendieck, \emph{Mod\`eles de N\'eron et monodromie}, Groupes de Monodromie en G\'eom\'etrie Alg\'ebrique (SGA~7~I), Expos\'e~IX, Lecture Notes in Math.~\textbf{288}, Springer, 1972.
+
+\bibitem{HS00}
+M.~Hindry and J.~H.~Silverman, \emph{Diophantine Geometry: An Introduction}, Graduate Texts in Mathematics~\textbf{201}, Springer, 2000.
+
+\bibitem{JL24}
+A.~Javanpeykar and D.~Litt, \emph{Integral points on algebraic subvarieties of period domains: from number fields to finitely generated fields}, Manuscripta Math.~\textbf{173} (2024), no.~1--2, 23--44.
+
+\bibitem{Kol23}
+J.~Koll\'ar, \emph{Families of Varieties of General Type}, Cambridge Tracts in Mathematics~\textbf{231}, Cambridge University Press, 2023 (Theorem~4.62 in the August 2021 preprint text).
+
+\bibitem{KS07}
+S.~V.~Konyagin and K.~Soundararajan, \emph{Two $S$-unit equations with many solutions}, J.~Number Theory~\textbf{124} (2007), no.~1, 193--199 (\texttt{arXiv:math/0604453}).
+
+\bibitem{KP17}
+S.~J.~Kov\'acs and Z.~Patakfalvi, \emph{Projectivity of the moduli space of stable log-varieties and subadditivity of log-Kodaira dimension}, J.~Amer.\ Math.\ Soc.~\textbf{30} (2017), no.~4, 959--1021 (\texttt{arXiv:1503.02952v1}; numbering in the text follows v1, where Corollaries~5.18 and~7.3 correspond to Corollaries~6.18 and~8.3 of the revised version).
+
+\bibitem{LV20}
+B.~Lawrence and A.~Venkatesh, \emph{Diophantine problems and $p$-adic period mappings}, Invent.\ Math.~\textbf{221} (2020), no.~3, 893--999.
+
+\bibitem{MP15b}
+K.~Madapusi Pera, \emph{The Tate conjecture for K3 surfaces in odd characteristic}, Invent.\ Math.~\textbf{201} (2015), no.~2, 625--668 (\texttt{arXiv:1301.6326}).
+
+\bibitem{Mil86}
+J.~S.~Milne, \emph{Jacobian Varieties}, in \emph{Arithmetic Geometry} (G.~Cornell and J.~H.~Silverman, eds.), Springer, 1986, pp.~167--212.
+
+\bibitem{Mil05}
+J.~S.~Milne, \emph{Introduction to Shimura varieties}, in \emph{Harmonic Analysis, the Trace Formula, and Shimura Varieties}, Clay Math.\ Proc.~\textbf{4}, Amer.\ Math.\ Soc., 2005, pp.~265--378.
+
+\bibitem{Moo98}
+B.~Moonen, \emph{Linearity properties of Shimura varieties.~I}, J.~Algebraic Geom.~\textbf{7} (1998), no.~3, 539--567.
+
+\bibitem{MFK94}
+D.~Mumford, J.~Fogarty, and F.~Kirwan, \emph{Geometric Invariant Theory}, 3rd ed., Ergebnisse der Mathematik~\textbf{34}, Springer, 1994.
+
+\bibitem{OAI-V}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, preprint, December 11, 2026 (\texttt{openai/math} commit \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}, \texttt{paper.pdf}, Theorem~A, p.~2).
+
+\bibitem{Pin90}
+R.~Pink, \emph{Arithmetical Compactification of Mixed Shimura Varieties}, Bonner Mathematische Schriften~\textbf{209}, Universit\"at Bonn, 1990.
+
+\bibitem{Ser79}
+J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics~\textbf{67}, Springer, 1979.
+
+\bibitem{Sha63}
+I.~R.~Shafarevich, \emph{Algebraic number fields}, Proc.\ Internat.\ Congr.\ Mathematicians (Stockholm, 1962), Inst.\ Mittag-Leffler, Djursholm, 1963, pp.~163--176; English transl., Amer.\ Math.\ Soc.\ Transl.~(2)~\textbf{31} (1963), 25--39.
+
+\bibitem{UY11}
+E.~Ullmo and A.~Yafaev, \emph{A characterization of special subvarieties}, Mathematika~\textbf{57} (2011), no.~2, 263--273 (preprint pp.~9--10).
+
+\end{thebibliography}
+}
+
+\end{document}
