@@ -1,22 +1,16 @@
-# Shafarevich Bounds for Curves, Abelian Varieties, and Shimura Varieties Are Subexponential and Norm-Free
+# Support compression, Serre compositum bounds, and Step E longest-proper-slice descent
 
-**Author:** Dave Goel  
-**First version:** December 13, 2026  
-**Current version:** v1.05 (December 13, 2026, pure-hand v1 preprint)
+For finite weighted pools `(P, w)`, local prime-decomposition data `(W, W_contact, e, f, vD)`, and proper `n`-tuple forbidden loci `Z_n ⊂neq Y^n`, Lean proves finite-pool support compression (Lemma 6.1), Serre tame-and-wild compositum root-discriminant and separate truncated-contact bounds (Lemma 6.3), universal longest-proper-slice descent (Lemma 6.4), and the Step E finite-set height-trapping and slice-descent deduction (Section 6.4, Eqs. (6.7)–(6.8) and the finite height trap), formalizing the unconditional Section 6 proof engine of [*Shafarevich Bounds for Curves, Abelian Varieties, and Shimura Varieties Are Subexponential and Norm-Free*](https://doi.org/10.5281/zenodo.25155114).
 
-## Summary
+| Component | Verified result |
+|---|---|
+| Finite-pool support compression (Lemma 6.1) | For any finite pool `P` with `w ≥ 0`, nonempty `X`, `H > 0`, `C₀ > 0`, `B(x) ⊆ P` with `w(B(x)) ≤ C₀ H(x)`, and `0 < δ < 1/2`, there exists nonempty `X_* ⊆ X` with `#X_* ≥ (δ/2)(1 - δ)^\|P\| #X` and `w(⋃_{X_*} B) ≤ (2 C₀ / δ) H(x)` for all `x ∈ X_*`. |
+| Compositum discriminant & contact bounds (Lemma 6.3) | From `1 ≤ m ≤ D_n`, `e_w ≥ 1`, `∑_{w ∈ W p} e_w f_w = m`, and Serre's local inequality `vD_w ≤ e_w - 1 + e_w v_p(e_w)`, `rootDiscSum (U ∪ S_n) W f vD m ≤ ∑_{p ∈ U} log p + ∑_{p ∈ S_n} log p + D_n log D_n`; separately, from local sums and `W_contact p ⊆ W p` alone, `truncatedContactSum U W_contact f m ≤ ∑_{p ∈ U} log p`. |
+| Universal longest-proper-slice descent (Lemma 6.4) | For `n ≥ 1`, any proper `Z_n ⊂neq Y^n`, and any `S ⊆ Y` with `S^n ⊆ Z_n`, there exist `k < n` and a prefix `x : Fin k → S` whose slice `W = {y ∈ Y \| ∀ z extending (x, y), Z_n z}` satisfies `S ⊆ W` and `W ⊂neq Y`. |
+| Step E finite-set height trapping (Section 6.4) | For `ε₀, c', C₀, C_B > 0` and `n₀ : ℕ`, `δ = min(1/4, ε₀/4)` gives `1 - δ ≥ exp(-ε₀/2)` and some `n ≥ max(n₀, 1)` (`c' n > max(4 C₀ / δ, 2 C_B) + 1`) such that under the outside-`Z_n` combined height inequality on `X^n`, a compressed nonempty `X_* = S_hi ∪ S_lo` (`H > C'_n + 2 C_B` vs. `H ≤ C'_n + 2 C_B`) has `S_hi^n ⊆ Z_n`, a prefix `x : Fin k → S_hi` whose proper slice `W ⊂neq Y` traps all of `S_hi`, and `(δ/2) exp(-(ε₀/2)\|P\|) \|X\| ≤ \|S_hi\| + \|S_lo\|`. |
 
-We prove prime-norm-free subexponential Shafarevich bounds for all neat pure Shimura varieties and classical polarized moduli spaces, holding simultaneously across all bounded-degree extensions unramified outside a finite set of primes $S$. For fixed base field, genus or dimension, degree bound, and $\varepsilon > 0$, the geometric isomorphism classes of principally polarized abelian varieties, curves ($g \ge 2$), primitively polarized K3/hyperkähler varieties (in a fixed polarized spread), or smooth cubic fourfolds with good reduction outside $S$ number at most $C \exp(\varepsilon |S|)$, completely independent of prime norms.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-For unrestricted elliptic curves over $\mathbb{Q}$ with good reduction outside $S \supseteq \{2, 3\}$ ($s = |S|$), we obtain the sharp two-term asymptotic
-$$N_{\mathbb{Q}}(S) = 2 \cdot 6^s + 2 \cdot 4^s + O_\varepsilon\bigl((2 e^\varepsilon)^s\bigr),$$
-proving that asymptotically $100\%$ have $j = 0$ with optimal remainder base $2$. Conversely, without Vojta input, arbitrarily large prime sets admit at least $\exp(|S|^\beta)$ curves and abelian varieties in every genus ($\beta < 2 - \sqrt{2}$), ruling out polynomial bounds.
+The sole comparison covers `SubexpShafarevich.support_compression_compositum_slice_descent` (the unconditional Section 6 Step E engine: Lemmas 6.1, 6.3, 6.4, and the finite-set height-trapping deduction of Section 6.4). Steps A–D (canonical Shimura models, adjoint reduction, André normality, minimal Chow families, KSBA log-canonical models, fiber powers, and OpenAI's truncated Vojta inequality), coordinate-field height and Hadamard discriminant bounds (Lemma 6.2), identifying `rootDiscSum` and `truncatedContactSum` with number-field `d(F)` and `N^{(1)}`, Zariski closedness and Chow degree bounds, Northcott finiteness and Eq. (6.9), Theorems 1.1, 1.2, and 1.5, Corollary 1.4, and Proposition 7.2 remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 26 separate declarations (15 standalone supporting lemmas, 10 conditional deductions over explicit typed interfaces, and 1 abstract non-vacuity witness theorem).
 
-## Files
-
-- `shafarevich_bounds_subexponential_norm_free_v1.05.pdf` — Frozen standalone preprint PDF (29 pages, MD5 `e72558f49bba0a0cfbaead4efa5bf933`)
-- `shafarevich_bounds_subexponential_norm_free_v1.05.tex` — Standalone single-file LaTeX source (0 external `\input` calls, MD5 `0bb1cff06cb61209b05c88f5cbc85a81`)
-
-## License
-
-All rights reserved. (This is the pure-hand v1 preprint repository; Lean formalization will follow in v2 under Apache 2.0.)
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

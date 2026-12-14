@@ -1,0 +1,86 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import SubexpShafarevich
+import RegistrySolution
+
+#check @SubexpShafarevich.support_compression_compositum_slice_descent
+#print axioms SubexpShafarevich.support_compression_compositum_slice_descent
+
+#check @SubexpShafarevich.prop2_4_adjoint_factor_reduction
+#print axioms SubexpShafarevich.prop2_4_adjoint_factor_reduction
+
+#check @SubexpShafarevich.prop2_5_non_hodge_generic_elimination
+#print axioms SubexpShafarevich.prop2_5_non_hodge_generic_elimination
+
+#check @SubexpShafarevich.lem6_1_support_compression
+#print axioms SubexpShafarevich.lem6_1_support_compression
+
+#check @SubexpShafarevich.lem6_3_compositum_discriminant_bound
+#print axioms SubexpShafarevich.lem6_3_compositum_discriminant_bound
+
+#check @SubexpShafarevich.lem6_3_truncated_contact_bound
+#print axioms SubexpShafarevich.lem6_3_truncated_contact_bound
+
+#check @SubexpShafarevich.lem6_4_longest_proper_slice_descent
+#print axioms SubexpShafarevich.lem6_4_longest_proper_slice_descent
+
+#check @SubexpShafarevich.stepE_choose_n_and_trap
+#print axioms SubexpShafarevich.stepE_choose_n_and_trap
+
+#check @SubexpShafarevich.theorem1_1_shimura_stepE_contradiction
+#print axioms SubexpShafarevich.theorem1_1_shimura_stepE_contradiction
+
+#check @SubexpShafarevich.thm1_2_unipotent_finite_order_eq_one
+#print axioms SubexpShafarevich.thm1_2_unipotent_finite_order_eq_one
+
+#check @SubexpShafarevich.thm1_2_av_curves_varying_and_fixed
+#print axioms SubexpShafarevich.thm1_2_av_curves_varying_and_fixed
+
+#check @SubexpShafarevich.thm1_2_semistable_k_classes
+#print axioms SubexpShafarevich.thm1_2_semistable_k_classes
+
+#check @SubexpShafarevich.thm1_5_moduli_stack_period_transfer
+#print axioms SubexpShafarevich.thm1_5_moduli_stack_period_transfer
+
+#check @SubexpShafarevich.thm1_5_b2_eq_3_two_isotropic_lines
+#print axioms SubexpShafarevich.thm1_5_b2_eq_3_two_isotropic_lines
+
+#check @SubexpShafarevich.cor1_4_weierstrass_twist_discriminants
+#print axioms SubexpShafarevich.cor1_4_weierstrass_twist_discriminants
+
+#check @SubexpShafarevich.cor1_4_exact_sequence_twist_count
+#print axioms SubexpShafarevich.cor1_4_exact_sequence_twist_count
+
+#check @SubexpShafarevich.cor1_4_exact_twist_identity
+#print axioms SubexpShafarevich.cor1_4_exact_twist_identity
+
+#check @SubexpShafarevich.cor1_4_asymptotic_remainder_and_rational
+#print axioms SubexpShafarevich.cor1_4_asymptotic_remainder_and_rational
+
+#check @SubexpShafarevich.cor1_4_j0_hundred_percent_share
+#print axioms SubexpShafarevich.cor1_4_j0_hundred_percent_share
+
+#check @SubexpShafarevich.cor1_4_base_two_optimality
+#print axioms SubexpShafarevich.cor1_4_base_two_optimality
+
+#check @SubexpShafarevich.prop7_2_coprime_triple_reduction
+#print axioms SubexpShafarevich.prop7_2_coprime_triple_reduction
+
+#check @SubexpShafarevich.prop7_2_legendre_j_fiber_le_six
+#print axioms SubexpShafarevich.prop7_2_legendre_j_fiber_le_six
+
+#check @SubexpShafarevich.prop7_2_hyperelliptic_discriminant
+#print axioms SubexpShafarevich.prop7_2_hyperelliptic_discriminant
+
+#check @SubexpShafarevich.prop7_2_mobius_unique_and_fiber_bound
+#print axioms SubexpShafarevich.prop7_2_mobius_unique_and_fiber_bound
+
+#check @SubexpShafarevich.prop7_2_stretched_exponential_asymptotic
+#print axioms SubexpShafarevich.prop7_2_stretched_exponential_asymptotic
+
+#check @SubexpShafarevich.prop7_2_lower_bounds_all_genera
+#print axioms SubexpShafarevich.prop7_2_lower_bounds_all_genera
+
+#check @SubexpShafarevich.nonvacuity_all_packages
+#print axioms SubexpShafarevich.nonvacuity_all_packages

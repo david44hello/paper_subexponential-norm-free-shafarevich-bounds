@@ -1,0 +1,183 @@
+version: v0.4
+project:
+  name: Support compression, Serre compositum bounds, and Step E longest-proper-slice descent
+  description: >-
+    Lean proves SubexpShafarevich.support_compression_compositum_slice_descent,
+    formalizing the unconditional Section 6 (Step E) combinatorial, arithmetic,
+    and real-analytic engine of Shafarevich Bounds for Curves, Abelian
+    Varieties, and Shimura Varieties Are Subexponential and Norm-Free. With zero
+    custom interface structures and zero custom axioms, it proves: (1) Lemma 6.1
+    support compression by finite-pool pruning: for any finite pool P with
+    nonnegative weights w, finite nonempty X with positive heights H(x) > 0,
+    C0 > 0, supports B(x) <= P obeying w(B(x)) <= C0 * H(x), and 0 < delta < 1/2,
+    there exists nonempty X_* <= X with #X_* >= (delta/2)(1 - delta)^|P| #X and
+    w(Union_{X_*} B) <= (2 C0 / delta) H(x) for every x in X_*; (2) Lemma 6.3
+    compositum bounds: from Serre's tame-and-wild local different inequality
+    vD_w <= e_w - 1 + e_w v_p(e_w) and sum_{w in W p} e_w f_w = m <= D_n, proves
+    rootDiscSum (U cup S_n) W f vD m <= sum_{p in U} log p + sum_{p in S_n} log p
+    + D_n log D_n, and separately from local sums and contact inclusion alone
+    proves truncatedContactSum U W_contact f m <= sum_{p in U} log p; and (3)
+    Lemma 6.4 universal longest-proper-slice descent together with the Section
+    6.4 Step E finite-set height-trapping deduction (Eqs. (6.7)-(6.8) and the
+    finite height trap): setting delta = min(1/4, eps_0/4) gives
+    1 - delta >= exp(-eps_0/2) and some n >= max(n_0, 1) with
+    c' n > max(4 C0 / delta, 2 C_B) + 1 such that for any finite weighted pool
+    (P, w), nonempty X <= Y with H >= 1, B(y) <= P, w(B(y)) <= C0 H(y), base
+    cost w_base <= C_B (1 + h_B), and proper Z_n != Y^n assuming the combined
+    outside-Z_n height inequality, there exist compressed nonempty X_* = S_hi cup
+    S_lo (H > C'_n + 2 C_B vs H <= C'_n + 2 C_B) with every all-high tuple in
+    S_hi^n trapped inside Z_n and a prefix x : Fin k -> S_hi (k < n) whose
+    proper slice W != Y contains all of S_hi, giving
+    (delta/2) exp(-(eps_0/2)|P|) |X| <= |S_hi| + |S_lo|. Steps A-D (including
+    OpenAI's truncated Vojta inequality), Lemma 6.2, field identifications of
+    rootDiscSum and truncatedContactSum, Zariski closedness and Chow degree
+    bounds, Northcott finiteness and Eq. (6.9), Theorems 1.1/1.2/1.5, Corollary
+    1.4, Proposition 7.2, and 26 supporting library declarations remain outside
+    the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.CO, math.AG]
+  msc2020: [11G35, 11G18, 05D99]
+sources:
+- title: Shafarevich Bounds for Curves, Abelian Varieties, and Shimura Varieties Are Subexponential and Norm-Free
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25155114
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25155114
+  relationship: formalizes
+  note: >-
+    Public v1.05 TeX (shafarevich_bounds_subexponential_norm_free_v1.05.tex,
+    1,294 lines), Section 6 (Step E), lines 849-1035: Lemma 6.1 (lines 855-878,
+    Eq. (6.1)), Lemma 6.3 (lines 937-964, Eqs. (6.5)-(6.6)), Lemma 6.4 (lines
+    968-993, prefix argument lines 984-992), and the Section 6.4 Step E
+    finite-set height-trapping deduction (lines 995-1035, specifically lines
+    998-1014 and 1020-1034, Eqs. (6.7)-(6.8)).
+- title: Local Fields
+  authors: [Jean-Pierre Serre]
+  id: 10.1007/978-1-4757-5673-9
+  type: book
+  location: https://doi.org/10.1007/978-1-4757-5673-9
+  relationship: background
+  note: Background for Serre's tame-and-wild local different upper bound (Ch. III, Sec. 6) entering Lemma 6.3 as an explicit local inequality hypothesis.
+- title: "Endlichkeitssätze für abelsche Varietäten über Zahlkörpern"
+  authors: [G. Faltings]
+  id: 10.1007/BF01388432
+  type: paper
+  location: https://doi.org/10.1007/BF01388432
+  relationship: background
+  note: Background on Faltings's finiteness theorem for abelian varieties and curves over number fields.
+- title: On equations in S-units and the Thue-Mahler equation
+  authors: [J.-H. Evertse]
+  id: 10.1007/BF01388644
+  type: paper
+  location: https://doi.org/10.1007/BF01388644
+  relationship: background
+  note: Background on prior exponential S-unit bounds in quantitative Shafarevich theory.
+- title: Two S-unit equations with many solutions
+  authors: [S. Konyagin, K. Soundararajan]
+  id: 10.1016/j.jnt.2006.07.017
+  type: paper
+  location: https://doi.org/10.1016/j.jnt.2006.07.017
+  relationship: background
+  note: Background on stretched-exponential S-unit lower bounds referenced in the supporting library.
+related_formalizations:
+- id: lean/SubexpShafarevich/Core/StepE_Compression.lean
+  relationship: extends
+  note: >-
+    Unifies and strengthens the supporting Section 6 declarations
+    (lem6_1_support_compression, lem6_3_compositum_discriminant_bound,
+    lem6_3_truncated_contact_bound, lem6_4_longest_proper_slice_descent, and
+    stepE_choose_n_and_trap) into a single pure-Mathlib finite-set
+    height-trapping and slice-descent theorem with zero custom interface
+    structures (eliminating StepEData) and explicit all-high tuple trapping in
+    Z_n.
+status:
+  completeness: partial
+  scope: >-
+    SubexpShafarevich.support_compression_compositum_slice_descent alone is
+    compared. No custom axioms or interface structures are used.
+    RegistrySolution imports only Mathlib. RegistryChallenge contains one
+    intentional comparison placeholder. The solution and supporting library have
+    no open proofs or custom axioms. The 26 declarations of SubexpShafarevich
+    (15 standalone supporting lemmas, 10 conditional deductions over explicit
+    typed interfaces, and 1 abstract non-vacuity witness theorem) are separate
+    and outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      SubexpShafarevich library and authored, proved, and packaged the
+      standalone Section 6 Step E theorem. Separate Google Gemini and OpenAI
+      Codex sessions independently reviewed the statement, scope, and package
+      and verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem formalizes the unconditional combinatorial, arithmetic,
+    and real-analytic core of Section 6 (Step E: Lemmas 6.1, 6.3, 6.4, and the
+    finite-set height-trapping deduction of Section 6.4) without custom
+    interface structures. Part 1 proves Lemma 6.1 verbatim; Part 2 takes Serre's
+    local different inequality and local degree sums as explicit hypotheses for
+    Eq. (6.5) and takes local degree sums and contact inclusion alone for
+    Eq. (6.6); Part 3 proves universal longest-proper-slice descent (Lemma 6.4)
+    and couples Lemma 6.1, Eqs. (6.7)-(6.8), and the finite height trap under
+    the combined outside-Z_n height inequality to produce a compressed partition
+    X_* = S_hi cup S_lo with all-high tuples trapped in Z_n and all of S_hi
+    contained in a proper slice W != Y obtained by the longest-prefix argument.
+    Steps A-D (canonical Shimura models, adjoint reduction, Andre normality,
+    minimal Chow families, KSBA log-canonical models, fiber powers, and OpenAI's
+    truncated Vojta inequality), Lemma 6.2, identifying rootDiscSum and
+    truncatedContactSum with number-field d(F) and N^(1), Zariski closedness and
+    Chow degree bounds, Northcott finiteness and asymptotic divergence Eq. (6.9),
+    Theorems 1.1, 1.2, and 1.5, Corollary 1.4, Proposition 7.2, and the 26
+    supporting SubexpShafarevich declarations remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all three coupled parts of
+    SubexpShafarevich.support_compression_compositum_slice_descent across edge
+    cases (empty S_hi handled by k = 0, negative C'_n, D_n = 1, f_w = 0, and
+    separate hypotheses of Eq. (6.5) vs. Eq. (6.6)) and verified exact public
+    v1.05 TeX line references (849-1035).
+alignment:
+  namespace: SubexpShafarevich
+  statements:
+  - source: >-
+      (1) Support compression by finite-pool pruning (Lemma 6.1, Eq. (6.1)): for
+      any finite pool P with nonnegative weights w, finite nonempty X with
+      positive heights H(x) > 0, C0 > 0, supports B(x) <= P satisfying
+      w(B(x)) <= C0 * H(x), and 0 < delta < 1/2, there exists nonempty X_* <= X
+      with #X_* >= (delta/2)(1 - delta)^|P| #X and w(Union_{X_*} B) <=
+      (2 C0 / delta) H(x) for every x in X_*. (2) Compositum root-discriminant
+      and truncated-contact bounds (Lemma 6.3, Eqs. (6.5)-(6.6)): for finite
+      prime sets U, S_n, degree 1 <= m <= D_n, and local data satisfying e_w >= 1,
+      sum_{w in W p} e_w f_w = m, and Serre's local inequality vD_w <= e_w - 1 +
+      e_w v_p(e_w), rootDiscSum (U cup S_n) W f vD m <= sum_{p in U} log p +
+      sum_{p in S_n} log p + D_n log D_n; and separately, from local sums and
+      W_contact p <= W p alone, truncatedContactSum U W_contact f m <=
+      sum_{p in U} log p. (3) Universal longest-proper-slice descent (Lemma 6.4)
+      and Step E finite-set height-trapping deduction (Section 6.4, Eqs.
+      (6.7)-(6.8) and finite height trap): for n >= 1, proper Z_n != Y^n, and
+      S^n <= Z_n, there exist k < n and prefix x : Fin k -> S with slice W
+      satisfying S <= W and W != Y; and for any eps_0, c', C0, C_B > 0 and n_0,
+      setting delta = min(1/4, eps_0/4) gives 1 - delta >= exp(-eps_0/2) and
+      some n >= max(n_0, 1) with c' n > max(4 C0 / delta, 2 C_B) + 1 such that
+      any finite weighted pool (P, w), nonempty X <= Y with H >= 1, supports
+      B(y) <= P (w(B(y)) <= C0 H(y)), base terms h_B >= 0 and w_base <=
+      C_B (1 + h_B), and proper Z_n != Y^n satisfying the outside-Z_n combined
+      height inequality admit compressed nonempty X_* = S_hi cup S_lo (disjoint,
+      H > C'_n + 2 C_B on S_hi, H <= C'_n + 2 C_B on S_lo) with every tuple in
+      S_hi^n belonging to Z_n, a prefix x : Fin k -> S_hi (k < n) whose proper
+      slice W != Y contains all of S_hi, and (delta/2) exp(-(eps_0/2)|P|) |X| <=
+      |S_hi| + |S_lo|.
+    lean: SubexpShafarevich.support_compression_compositum_slice_descent
+    module: RegistryChallenge
+    status: proved
