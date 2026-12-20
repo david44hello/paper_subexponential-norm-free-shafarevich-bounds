@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-20 13:27:51 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 784e05587e9cb2f39d225d3a66403d76c12e25035f0a382fd9bbdad5b14aa79e
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-20 13:27:50 UTC (signed by DigiCert, serial 0x46C6AE06A072D54B1D563D8DBC471907; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-20 13:27 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #980933 at 2026-12-20 13:53:16 UTC (block hash 00000000000000000000ddc8ce194de66dd1a2ea01b998e54acb027bccdcaddf; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -48,8 +48,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 784e05587e9cb2f39d225d3a66403d76c12e25035f0a382fd9bbdad5b14aa79e) at 2026-12-20 13:27:50 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): subexponential_norm_free_shafarevich_bounds_v3.pdf.tsr certifies subexponential_norm_free_shafarevich_bounds_v3.pdf (SHA-256 6bef5eee70e6d44a11c9512b8b63256bea80b01a72469cd0f0fbd5952dd6cbce) at 2026-12-20 13:27:50 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 784e05587e9cb2f39d225d3a66403d76c12e25035f0a382fd9bbdad5b14aa79e) — Pending Bitcoin confirmation — submitted 2026-12-20 13:27 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): subexponential_norm_free_shafarevich_bounds_v3.pdf.ots certifies subexponential_norm_free_shafarevich_bounds_v3.pdf (SHA-256 6bef5eee70e6d44a11c9512b8b63256bea80b01a72469cd0f0fbd5952dd6cbce) — Pending Bitcoin confirmation — submitted 2026-12-20 13:27 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 784e05587e9cb2f39d225d3a66403d76c12e25035f0a382fd9bbdad5b14aa79e) — Confirmed in Bitcoin block #980933 at 2026-12-20 13:53:16 UTC (block 00000000000000000000ddc8ce194de66dd1a2ea01b998e54acb027bccdcaddf).
+- OpenTimestamps (.ots): subexponential_norm_free_shafarevich_bounds_v3.pdf.ots certifies subexponential_norm_free_shafarevich_bounds_v3.pdf (SHA-256 6bef5eee70e6d44a11c9512b8b63256bea80b01a72469cd0f0fbd5952dd6cbce) — Confirmed in Bitcoin block #980933 at 2026-12-20 13:53:16 UTC (block 00000000000000000000ddc8ce194de66dd1a2ea01b998e54acb027bccdcaddf).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
