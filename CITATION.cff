@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this manuscript, please cite it as below."
 type: article
 title: "Shafarevich Bounds for Curves, Abelian Varieties, and Shimura Varieties Are Subexponential and Norm-Free"
-version: "2"
-date-released: "2026-12-17"
+version: "v3"
+date-released: "2026-12-20"
 doi: "10.5281/zenodo.25155114"
 url: "https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds"
 authors:
