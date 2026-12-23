@@ -103,24 +103,32 @@
 \subjclass[2020]{Primary 11G35, 11G18; Secondary 11G10, 14G40, 14K10, 14J28}
 \keywords{Shafarevich conjecture, pure Shimura varieties, subexponential bounds, elliptic curve twists, Vojta inequality, log canonical models, hyperk\"ahler moduli}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25155115}{December 13, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/BDPMP.IHTHQ}{mathpreprints.org/BDPMP.IHTHQ}
 \end{center}
 \vspace{0.3\baselineskip}
 
 \begin{abstract}
-We prove norm-free subexponential Shafarevich bounds for all neat pure Shimura varieties and classical polarized moduli spaces, holding simultaneously across all bounded-degree extensions unramified outside a finite prime set $S$. For fixed base field, genus or dimension, degree bound, and $\varepsilon > 0$, the geometric isomorphism classes of principally polarized abelian varieties, curves ($g \ge 2$), primitively polarized K3/hyperk\"ahler varieties (in a fixed polarized spread), or smooth cubic fourfolds with good reduction outside $S$ number at most $C \exp(\varepsilon |S|)$, independent of prime norms. Over $\Q$ ($2, 3 \in S$, $s = |S|$), unrestricted elliptic curves satisfy the sharp two-term asymptotic $N_\Q(S) = 2 \cdot 6^s + 2 \cdot 4^s + O_\varepsilon((2 e^\varepsilon)^s)$: asymptotically $100\%$ have $j = 0$ with optimal error base $2$. Conversely, without Vojta input, arbitrarily large prime sets admit $\ge \exp(|S|^\beta)$ curves and abelian varieties in every genus ($\beta < 2 - \sqrt{2}$). Building on OpenAI's December 2026 bounded-degree truncated Vojta inequality, we combine simple-monodromy rigidity, unmarked-interior fiber powers, and support compression. Key deductions and supporting results are verified in Lean.\footnotemark[2]
+We prove norm-free subexponential Shafarevich bounds for all neat pure Shimura varieties and classical polarized moduli spaces, holding simultaneously across all bounded-degree extensions unramified outside a finite prime set $S$. For fixed base field, genus or dimension, degree bound, and $\varepsilon > 0$, the geometric isomorphism classes of principally polarized abelian varieties, curves ($g \ge 2$), primitively polarized K3/hyperk\"ahler varieties (in a fixed polarized spread), or smooth cubic fourfolds with good reduction outside $S$ number at most $C \exp(\varepsilon |S|)$, independent of prime norms. Over $\Q$ ($2, 3 \in S$, $s = |S|$), unrestricted elliptic curves satisfy the sharp two-term asymptotic $N_\Q(S) = 2 \cdot 6^s + 2 \cdot 4^s + O_\varepsilon((2 e^\varepsilon)^s)$: asymptotically $100\%$ have $j = 0$ with optimal error base $2$. Conversely, without Vojta input, arbitrarily large prime sets admit $\ge \exp(|S|^\beta)$ curves and abelian varieties in every genus ($\beta < 2 - \sqrt{2}$). Building on OpenAI's December 2026 bounded-degree truncated Vojta inequality, we combine simple-monodromy rigidity, unmarked-interior fiber powers, and support compression.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times in UTC):\\
-\textbullet~\textbf{2026-12-13, 13:15 UTC --- v1 (Zenodo / DataCite DOI):} registered at \href{https://doi.org/10.5281/zenodo.25155115}{doi:10.5281/zenodo.25155115} (latest version at \href{https://doi.org/10.5281/zenodo.25155114}{doi:10.5281/zenodo.25155114}); PDF and \LaTeX{} source public on \href{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds}{GitHub} from 13:08 UTC.\\
-\textbullet~\textbf{2026-12-14, 09:40 UTC --- Lean~4 formalization (GitHub tag \texttt{v2.01}):} released at \href{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/v2.01/lean}{tag \texttt{v2.01}} with zero custom axioms (scope in footnote~2).\\
-\textbullet~\textbf{2026-12-20 --- v3 (registry link added; mathematics unchanged):} Zenodo \href{https://doi.org/10.5281/zenodo.25451470}{doi:10.5281/zenodo.25451470}, GitHub \url{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/v3} (\href{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/main/timestamps}{timestamp proofs} on GitHub).}
-\footnotetext[2]{We verify support compression, Serre compositum bounds, longest-proper-slice descent, and conditional deductions of the main Shafarevich bounds in Lean~4. We checked only the support-compression, Serre compositum, and slice-descent theorem locally with \texttt{lake comparator} using \texttt{nanoda}~0.4.32 (zero custom axioms). Palomar registered that result at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000059&version=1} with Lean source at {\def\UrlBreaks{\do\/\do\-\do\_}\url{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/v2.01/lean}} --- Details: the theorem checked by the comparator covers the support compression of Lemma~\ref{lem:compression}; the bounds of Lemma~\ref{lem:compositum}, as inequalities between finite sums of local data, given Serre's bound on the local different; the set-theoretic slice argument of Lemma~\ref{lem:descent}; and the finite height-trapping step of Section~\ref{sec:descent}, given the combined height inequality. Further Lean proofs, outside that comparison, cover elementary steps of Section~\ref{sec:corollaries} and deduce the main results from explicit hypotheses that stand for the geometric and arithmetic inputs. Those inputs, including Sections~\ref{sec:stepA}--\ref{sec:stepD}, Lemma~\ref{lem:support}, and the truncated Vojta inequality of~\cite{OAI-V}, are not formalized; hence Theorems~\ref{thm:shimura}, \ref{thm:av-curves}, and~\ref{thm:moduli}, Corollary~\ref{cor:elliptic}, and Proposition~\ref{prop:lower} are not themselves verified in Lean.}
+{\renewcommand{\footnotesize}{\fontsize{5.5}{6.3}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-13, 13:15 UTC} --- v1.05: \href{https://doi.org/10.5281/zenodo.25155115}{doi:10.5281/zenodo.25155115} (latest \href{https://doi.org/10.5281/zenodo.25155114}{25155114}) $\cdot$ \href{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/v1.05}{GitHub v1.05} $\cdot$ \href{https://hexagonmath.org/2612.01683}{Hexagon 2612.01683}
+\item \textbf{2026-12-17, 21:19 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25345449}{doi:10.5281/zenodo.25345449}
+\item \textbf{2026-12-20, 13:26 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25451470}{doi:10.5281/zenodo.25451470} $\cdot$ \href{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 15:30 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25570620}{doi:10.5281/zenodo.25570620} $\cdot$ \href{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/v4}{GitHub v4}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_subexponential-norm-free-shafarevich-bounds/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000059&version=1} ). All 1 checked statements (the combined Section~6 Step~E engine comprising finite-pool support compression of~Lemma~6.1, compositum root-discriminant and truncated-contact bounds of~Lemma~6.3, universal longest-proper-slice descent of~Lemma~6.4, and finite-set height-trapping descent in~Section~6.4) are proved from Serre's tame-and-wild local different inequality and the unformalized combined outside-$Z_n$ height inequality of~Section~6.4 of this paper, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Additional supporting Lean declarations at tag~v2.01 outside this single compared theorem, full~Theorems~1.1, 1.2, and~1.5, Corollary~1.4, Propositions~2.4, 2.5, and~7.2, Steps~A--D, Lemma~6.2, the truncated Vojta inequality of~\cite{OAI-V}, Northcott finiteness, and the geometric identifications of~Sections~2--7 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
@@ -1170,7 +1178,7 @@ For a fixed number field $K$, degree bound $d \ge 1$, and $\varepsilon > 0$, the
 \end{conjecture}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 {\footnotesize
 \begin{thebibliography}{99}
